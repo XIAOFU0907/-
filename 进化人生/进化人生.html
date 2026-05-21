@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>进化的你 🎮</title>
+  <style>
+:root {
+  /* 主题色 */
+  --primary: #2ecc71;
+  --primary-dark: #27ae60;
+  --primary-light: #d5f5e3;
+  --accent: #f1c40f;
+  --accent-dark: #f39c12;
+  --danger: #e74c3c;
+  --danger-light: #fadbd8;
+  --info: #3498db;
+  --info-light: #d6eaf8;
+
+  /* 背景与表面 */
+  --bg: #f0f4f8;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: #e2e8f0;
+
+  /* 文字 */
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --text-light: #94a3b8;
+
+  /* 六维颜色 */
+  --dim-academic: #3498db;
+  --dim-physical: #e74c3c;
+  --dim-routine: #9b59b6;
+  --dim-interest: #f39c12;
+  --dim-mindfulness: #2ecc71;
+  --dim-social: #1abc9c;
+
+  /* 尺寸 */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --nav-height: 60px;
+  --header-height: 80px;
+
+  /* 阴影 */
+  --shadow: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+</style>
+  <style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { height:100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans SC', sans-serif; color: var(--text); overflow-x: hidden;
+  background-color: #f5f0ff;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)),
+    url('背景图.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+#app { max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; z-index: 10; padding-bottom: var(--nav-height); }
+
+/* 页面切换 */
+.page { display: none; padding: 16px; animation: fadeIn .25s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+
+/* 页面头部 */
+.page-header { margin-bottom: 16px; }
+.page-header h1 { font-size: 22px; font-weight: 700; }
+.subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+/* 节标题 */
+.section-title { font-size: 15px; font-weight: 600; margin: 20px 0 10px; display: flex; align-items: center; gap: 6px; }
+
+/* 角色卡片 */
+.hero-card { background: var(--surface); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+.hero-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.hero-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.hero-info { flex: 1; }
+.hero-name { font-size: 16px; font-weight: 700; }
+.hero-title { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.hero-level { display: inline-block; margin-top: 4px; font-size: 11px; background: var(--primary); color: #fff; padding: 2px 8px; border-radius: 12px; }
+.hero-stats { display: flex; justify-content: space-around; margin-bottom: 12px; }
+.stat { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.stat-icon { font-size: 20px; }
+.stat-label { font-size: 11px; color: var(--text-secondary); }
+.stat-value { font-size: 16px; font-weight: 700; color: var(--primary-dark); }
+.exp-bar-wrap { margin-top: 4px; }
+.exp-bar { height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; }
+.exp-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-dark)); width: 0%; transition: width .5s ease; border-radius: 5px; }
+.exp-text { font-size: 11px; color: var(--text-secondary); text-align: center; margin-top: 4px; }
+
+/* 宠物气泡（首页） */
+.pet-bubble-home { display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: var(--radius); padding: 12px; margin: 14px 0; box-shadow: var(--shadow); }
+.pet-mini { width: 44px; height: 44px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.bubble-text { flex: 1; font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+/* 任务卡片 */
+.task-card, .task-item { background: var(--surface); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px; transition: transform .1s; }
+.task-card:active { transform: scale(.98); }
+.task-icon { font-size: 26px; width: 40px; text-align: center; }
+.task-info { flex: 1; }
+.task-name { font-size: 15px; font-weight: 600; }
+.task-meta { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+.task-dim { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 8px; margin-left: 4px; }
+.dim-academic { background: var(--dim-academic); color: #fff; }
+.dim-physical { background: var(--dim-physical); color: #fff; }
+.dim-routine { background: var(--dim-routine); color: #fff; }
+.dim-interest { background: var(--dim-interest); color: #fff; }
+.dim-mindfulness { background: var(--dim-mindfulness); color: #fff; }
+.dim-social { background: var(--dim-social); color: #fff; }
+.task-btn { border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; }
+.task-btn.done { background: var(--primary-light); color: var(--primary-dark); }
+.task-btn.undone { background: var(--primary); color: #fff; }
+.task-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+/* 任务页 */
+.task-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.tab-btn { flex: 1; border: none; background: var(--surface); color: var(--text-secondary); padding: 10px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
+.tab-btn.active { background: var(--primary); color: #fff; }
+.task-summary { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; text-align: center; }
+
+/* 复盘 */
+.review-card { background: var(--surface); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+.review-section { margin-bottom: 14px; }
+.review-section:last-child { margin-bottom: 0; }
+.review-section h4 { font-size: 14px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.review-section p, .review-section li { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.review-section ul { padding-left: 18px; }
+.review-empty { text-align: center; color: var(--text-light); padding: 20px; font-size: 14px; }
+.chart-wrap { background: var(--surface); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); }
+#growth-chart { width: 100%; height: 180px; display: block; }
+.history-list { display: flex; flex-direction: column; gap: 8px; }
+.history-item { background: var(--surface); border-radius: var(--radius-sm); padding: 12px; box-shadow: var(--shadow); font-size: 13px; }
+.history-date { font-weight: 600; margin-bottom: 4px; }
+.history-detail { color: var(--text-secondary); }
+
+/* 成就 */
+.streak-card { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: var(--radius); padding: 18px; color: #fff; display: flex; align-items: center; gap: 16px; box-shadow: var(--shadow-lg); margin-bottom: 16px; }
+.streak-icon { font-size: 40px; }
+.streak-info { flex: 1; }
+.streak-count { font-size: 28px; font-weight: 800; }
+.streak-label { font-size: 13px; opacity: .9; }
+.streak-buff { background: rgba(255,255,255,.2); padding: 4px 10px; border-radius: 12px; font-size: 12px; }
+.achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.achievement-item { background: var(--surface); border-radius: var(--radius-sm); padding: 14px 8px; text-align: center; box-shadow: var(--shadow); }
+.achievement-item.locked { opacity: .5; }
+.achievement-icon { font-size: 32px; margin-bottom: 6px; }
+.achievement-name { font-size: 12px; font-weight: 600; }
+.achievement-desc { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
+
+/* 宠物页 */
+.pet-stage { background: var(--surface); border-radius: var(--radius); padding: 24px; text-align: center; box-shadow: var(--shadow); position: relative; margin-bottom: 12px; }
+.pet-emoji { font-size: 80px; line-height: 1; transition: transform .3s; }
+.pet-emoji.bounce { animation: bounce .5s ease; }
+@keyframes bounce { 0%,100% { transform: scale(1); } 30% { transform: scale(1.2); } 60% { transform: scale(.95); } }
+.pet-stage-label { display: inline-block; margin-top: 10px; font-size: 12px; background: var(--primary-light); color: var(--primary-dark); padding: 4px 12px; border-radius: 12px; }
+.pet-info { text-align: center; margin-bottom: 10px; }
+.pet-name { font-size: 18px; font-weight: 700; }
+.pet-personality { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.pet-bubble { position: relative; background: var(--surface); border-radius: var(--radius); padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.bubble-tail { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 8px solid var(--surface); }
+.bubble-content { font-size: 13px; color: var(--text-secondary); line-height: 1.6; text-align: center; }
+.pet-actions { display: flex; gap: 10px; margin-bottom: 16px; }
+.pet-btn { flex: 1; border: none; background: var(--surface); border-radius: var(--radius-sm); padding: 12px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); transition: all .2s; }
+.pet-btn:active { transform: scale(.96); }
+.radar-wrap { background: var(--surface); border-radius: var(--radius); padding: 16px; display: flex; justify-content: center; box-shadow: var(--shadow); }
+.radar-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* 个人中心 */
+.profile-card { background: var(--surface); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.profile-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.profile-row label { font-size: 13px; font-weight: 600; width: 70px; }
+.profile-row input, .profile-row select { flex: 1; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; font-size: 14px; background: var(--surface-2); }
+.btn-save { width: 100%; border: none; background: var(--primary); color: #fff; padding: 12px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; cursor: pointer; }
+.custom-tasks { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.custom-task-item { background: var(--surface); border-radius: var(--radius-sm); padding: 12px; display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow); }
+.custom-task-name { flex: 1; font-size: 14px; }
+.custom-task-tag { font-size: 10px; padding: 2px 6px; border-radius: 6px; }
+.btn-toggle { border: none; background: var(--primary-light); color: var(--primary-dark); padding: 4px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+.btn-toggle.off { background: var(--border); color: var(--text-light); }
+.btn-delete { border: none; background: var(--danger-light); color: var(--danger); padding: 4px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+.add-task-form { display: flex; flex-wrap: wrap; gap: 8px; background: var(--surface); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); }
+.add-task-form input, .add-task-form select { flex: 1; min-width: 100px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px; font-size: 13px; }
+.btn-add { border: none; background: var(--info); color: #fff; padding: 8px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; }
+.btn-danger { width: 100%; border: 1px solid var(--danger); background: #fff; color: var(--danger); padding: 12px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 20px; }
+
+/* 底部导航 */
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: space-around; height: var(--nav-height); z-index: 100; max-width: 480px; margin: 0 auto; }
+.nav-btn { flex: 1; border: none; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--text-light); font-size: 10px; cursor: pointer; transition: color .2s; }
+.nav-btn.active { color: var(--primary); }
+.nav-icon { font-size: 20px; }
+
+/* 弹窗 */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 200; display: none; }
+.modal-overlay.show { display: block; }
+.modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(.95); background: none; z-index: 210; display: none; opacity: 0; transition: all .2s ease; width: 90%; max-width: 360px; }
+.modal.show { display: block; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.modal-content { background: var(--surface); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-lg); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.modal-header h3 { font-size: 16px; }
+.modal-close { border: none; background: none; font-size: 18px; color: var(--text-secondary); cursor: pointer; }
+.levelup-content { text-align: center; padding: 28px 20px; }
+.levelup-title { font-size: 20px; font-weight: 700; color: var(--primary-dark); }
+.levelup-lvl { font-size: 48px; font-weight: 800; color: var(--accent-dark); margin: 10px 0; }
+.levelup-text { font-size: 14px; color: var(--text-secondary); margin-bottom: 16px; }
+.btn-ok { border: none; background: var(--primary); color: #fff; padding: 10px 28px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; cursor: pointer; }
+.dress-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-height: 400px; overflow-y: auto; }
+.dress-item { background: var(--surface-2); border-radius: var(--radius-sm); padding: 12px; text-align: center; border: 2px solid transparent; cursor: pointer; }
+.dress-item.active { border-color: var(--primary); }
+.dress-item.locked { opacity: .5; }
+.dress-emoji { font-size: 32px; }
+.dress-name { font-size: 12px; font-weight: 600; margin-top: 4px; }
+.dress-price { font-size: 11px; color: var(--text-secondary); }
+.modal-text { font-size: 15px; text-align: center; margin-bottom: 16px; }
+.modal-btns { display: flex; gap: 10px; }
+.btn-cancel, .btn-confirm { flex: 1; border: none; padding: 10px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; cursor: pointer; }
+.btn-cancel { background: var(--border); color: var(--text); }
+.btn-confirm { background: var(--danger); color: #fff; }
+
+/* Toast */
+.toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-20px); background: var(--text); color: #fff; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 13px; z-index: 300; opacity: 0; transition: all .3s ease; pointer-events: none; white-space: nowrap; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* 小特效 */
+.float-text { position: fixed; pointer-events: none; font-weight: 700; font-size: 14px; z-index: 250; animation: floatUp 1s ease forwards; }
+@keyframes floatUp { 0% { opacity:1; transform: translateY(0); } 100% { opacity:0; transform: translateY(-40px); } }
+
+/* 动物伙伴聊天 */
+.chat-container { display: flex; flex-direction: column; height: 340px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.chat-msg { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.5; word-break: break-word; animation: fadeIn .2s ease; }
+.chat-msg.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+.chat-msg.bot { align-self: flex-start; background: var(--surface-2); color: var(--text); border-bottom-left-radius: 4px; }
+.chat-msg.bot .msg-sender { font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; display: flex; align-items: center; gap: 4px; }
+.chat-msg.loading { align-self: flex-start; background: var(--surface-2); color: var(--text-light); font-size: 13px; }
+.chat-input-wrap { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); background: var(--surface); }
+.chat-input-wrap input { flex: 1; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 14px; background: var(--surface-2); }
+.chat-send { border: none; background: var(--primary); color: #fff; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity .2s; }
+.chat-send:disabled { opacity: .6; cursor: not-allowed; }
+.chat-empty { text-align: center; color: var(--text-light); padding: 40px 20px; font-size: 14px; }
+
+/* 保护卡 / 自律教室 / 补签 / 周报 */
+.shield-bar { display: flex; align-items: center; justify-content: space-between; background: var(--surface); border-radius: var(--radius); padding: 12px 16px; margin: 14px 0; box-shadow: var(--shadow); }
+.shield-info { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.shield-info span { font-size: 20px; }
+.shield-count { font-weight: 700; color: var(--primary-dark); }
+.btn-shield-buy { border: none; background: var(--info); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.resign-card { background: var(--surface); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px; }
+.resign-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.resign-task { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.resign-task:last-child { border-bottom: none; }
+.resign-task-name { font-size: 14px; }
+.btn-resign { border: none; background: var(--primary); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.btn-resign:disabled { background: var(--border); color: var(--text-light); cursor: not-allowed; }
+.weekly-list { display: flex; flex-direction: column; gap: 10px; }
+.weekly-item { background: var(--surface); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+.weekly-header { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.weekly-body { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.weekly-encourage { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 13px; color: var(--primary-dark); font-style: italic; }
+.inventory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.inv-item { background: var(--surface); border-radius: var(--radius-sm); padding: 14px 8px; text-align: center; box-shadow: var(--shadow); }
+.inv-icon { font-size: 28px; margin-bottom: 4px; }
+.inv-name { font-size: 12px; font-weight: 600; }
+.inv-count { font-size: 11px; color: var(--text-secondary); }
+
+/* ===== 可爱背景装饰 ===== */
+.bg-blob {
+  position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+  filter: blur(60px); opacity: 0.55; will-change: transform;
+}
+.bg-blob-1 { width: 260px; height: 260px; background: radial-gradient(circle, #ffb6c1, #ffc0cb 40%, transparent 70%); top: -80px; left: -60px; animation: blobDrift1 12s ease-in-out infinite; }
+.bg-blob-2 { width: 220px; height: 220px; background: radial-gradient(circle, #c4b5fd, #a78bfa 40%, transparent 70%); top: 50%; right: -70px; animation: blobDrift2 14s ease-in-out infinite; }
+.bg-blob-3 { width: 200px; height: 200px; background: radial-gradient(circle, #a5f3cb, #6ee7b7 40%, transparent 70%); bottom: -60px; left: 30%; animation: blobDrift3 10s ease-in-out infinite; }
+.bg-blob-4 { width: 180px; height: 180px; background: radial-gradient(circle, #fde68a, #fcd34d 40%, transparent 70%); top: 30%; left: 50%; animation: blobDrift2 16s ease-in-out infinite; }
+@keyframes blobDrift1 { 0%,100% { transform: translate(0,0) scale(1); } 25% { transform: translate(30px,-20px) scale(1.08); } 50% { transform: translate(-10px,25px) scale(0.94); } 75% { transform: translate(-20px,-15px) scale(1.05); } }
+@keyframes blobDrift2 { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(-25px,15px) scale(1.06); } 66% { transform: translate(20px,-20px) scale(0.93); } }
+@keyframes blobDrift3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(15px,20px) scale(1.1); } }
+
+.float-emoji {
+  position: fixed; pointer-events: none; z-index: 1;
+  animation: emojiFloat linear infinite; opacity: 0.55;
+}
+@keyframes emojiFloat {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.55; }
+  90% { opacity: 0.55; }
+  100% { transform: translateY(-105vh) translateX(40px) rotate(360deg); opacity: 0; }
+}
+.fe-1 { left: 5%; font-size: 22px; animation-duration: 18s; animation-delay: 0s; }
+.fe-2 { left: 15%; font-size: 16px; animation-duration: 22s; animation-delay: 3s; }
+.fe-3 { left: 25%; font-size: 20px; animation-duration: 20s; animation-delay: 6s; }
+.fe-4 { left: 65%; font-size: 18px; animation-duration: 24s; animation-delay: 1s; }
+.fe-5 { left: 75%; font-size: 24px; animation-duration: 19s; animation-delay: 8s; }
+.fe-6 { left: 85%; font-size: 15px; animation-duration: 21s; animation-delay: 4s; }
+.fe-7 { left: 45%; font-size: 17px; animation-duration: 23s; animation-delay: 10s; }
+.fe-8 { left: 92%; font-size: 20px; animation-duration: 20s; animation-delay: 13s; }
+.fe-9 { left: 10%; font-size: 14px; animation-duration: 25s; animation-delay: 15s; }
+.fe-10{ left: 55%; font-size: 19px; animation-duration: 22s; animation-delay: 7s; }
+
+.top-dots {
+  position: fixed; top: 0; left: 0; right: 0; height: 6px; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(90deg,
+    #ffb6c1 0px, #ffb6c1 8px, transparent 8px, transparent 16px,
+    #c4b5fd 16px, #c4b5fd 24px, transparent 24px, transparent 32px,
+    #a5f3cb 32px, #a5f3cb 40px, transparent 40px, transparent 48px,
+    #fde68a 48px, #fde68a 56px, transparent 56px, transparent 64px);
+  opacity: 0.5;
+}</style>
+</head>
+<body>
+  <!-- 可爱背景装饰 -->
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+  <div class="bg-blob bg-blob-3"></div>
+  <div class="bg-blob bg-blob-4"></div>
+  <div class="top-dots"></div>
+  <span class="float-emoji fe-1">✨</span>
+  <span class="float-emoji fe-2">💕</span>
+  <span class="float-emoji fe-3">⭐</span>
+  <span class="float-emoji fe-4">🌸</span>
+  <span class="float-emoji fe-5">🍀</span>
+  <span class="float-emoji fe-6">💫</span>
+  <span class="float-emoji fe-7">🎀</span>
+  <span class="float-emoji fe-8">🌷</span>
+  <span class="float-emoji fe-9">🦋</span>
+  <span class="float-emoji fe-10">🌟</span>
+  <div id="app">
+    <!-- 页面容器 -->
+    <main id="pages">
+      <!-- 1. 首页 -->
+      <section class="page active" id="page-home">
+        <div class="page-header">
+          <h1>进化的你</h1>
+          <p class="subtitle">把每一天当作副本去通关 ⚔️</p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-top">
+            <div class="hero-avatar">🎓</div>
+            <div class="hero-info">
+              <div class="hero-name" id="hero-name">自律萌新</div>
+              <div class="hero-title" id="hero-title">入学第一天</div>
+              <div class="hero-level" id="hero-level">Lv.1</div>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-icon">⚔️</span>
+              <span class="stat-label">战力</span>
+              <span class="stat-value" id="stat-power">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-icon">⭐</span>
+              <span class="stat-label">经验</span>
+              <span class="stat-value" id="stat-exp">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-icon">🪙</span>
+              <span class="stat-label">金币</span>
+              <span class="stat-value" id="stat-gold">0</span>
+            </div>
+          </div>
+          <div class="exp-bar-wrap">
+            <div class="exp-bar" id="exp-bar">
+              <div class="exp-fill" id="exp-fill"></div>
+            </div>
+            <div class="exp-text" id="exp-text">0 / 200</div>
+          </div>
+        </div>
+
+        <div class="shield-bar" id="shield-bar">
+          <div class="shield-info"><span>🛡️</span> 免伤护盾：<span class="shield-count" id="shield-count">0</span> 张</div>
+          <button class="btn-shield-buy" id="btn-shield-buy">购买</button>
+        </div>
+        <div class="pet-bubble-home" id="pet-bubble-home">
+          <div class="pet-mini" id="pet-mini">🐶</div>
+          <div class="bubble-text" id="pet-message">主人今天也要加油哦！</div>
+        </div>
+
+        <div class="section-title">
+          <span>📋</span> 今日副本
+        </div>
+        <div class="task-summary" id="task-summary">今日 0/0 任务完成</div>
+        <div class="task-list-home" id="home-task-list"></div>
+      </section>
+
+      <!-- 2. 任务页 -->
+      <section class="page" id="page-tasks">
+        <div class="page-header">
+          <h1>每日副本</h1>
+          <p class="subtitle">完成任务 = 击杀小怪 👾</p>
+        </div>
+        <div class="task-tabs">
+          <button class="tab-btn active" data-tab="study">📚 学习</button>
+          <button class="tab-btn" data-tab="life">🌙 生活</button>
+          <button class="tab-btn" data-tab="health">🏃 健康</button>
+        </div>
+        <div class="task-list" id="task-list"></div>
+      </section>
+
+      <!-- 3. 复盘页 -->
+      <section class="page" id="page-review">
+        <div class="page-header">
+          <h1>战斗复盘</h1>
+          <p class="subtitle">AI智能分析今日战况 📊</p>
+        </div>
+        <div class="review-card" id="review-card">
+          <div class="review-empty">暂无复盘数据，快去完成今日任务吧！</div>
+        </div>
+        <div class="section-title">
+          <span>📈</span> 成长曲线
+        </div>
+        <div class="chart-wrap">
+          <canvas id="growth-chart" width="340" height="180"></canvas>
+        </div>
+        <div class="section-title">
+          <span>📅</span> 每周周报
+        </div>
+        <div class="weekly-list" id="weekly-list"></div>
+        <div class="section-title">
+          <span>📜</span> 历史记录
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </section>
+
+      <!-- 4. 成就页 -->
+      <section class="page" id="page-achievements">
+        <div class="page-header">
+          <h1>荣耀殿堂</h1>
+          <p class="subtitle">每一枚勋章都是自律的见证 🏆</p>
+        </div>
+        <div class="streak-card">
+          <div class="streak-icon">🔥</div>
+          <div class="streak-info">
+            <div class="streak-count" id="streak-count">0</div>
+            <div class="streak-label">连续自律天数</div>
+          </div>
+          <div class="streak-buff" id="streak-buff">无加成</div>
+        </div>
+        <div class="achievements-grid" id="achievements-grid"></div>
+      </section>
+
+      <!-- 5. 宠物页 -->
+      <section class="page" id="page-pet">
+        <div class="page-header">
+          <h1>我的宠物</h1>
+          <p class="subtitle">你的专属自律伙伴 🐾</p>
+        </div>
+        <div class="pet-stage" id="pet-stage">
+          <div class="pet-emoji" id="pet-emoji">🐶</div>
+          <div class="pet-accessories" id="pet-accessories"></div>
+          <div class="pet-stage-label" id="pet-stage-label">幼崽期</div>
+        </div>
+        <div class="pet-info">
+          <div class="pet-name" id="pet-display-name">小白</div>
+          <div class="pet-personality" id="pet-personality">性格：活泼型</div>
+        </div>
+        <div class="pet-bubble" id="pet-bubble">
+          <div class="bubble-tail"></div>
+          <div class="bubble-content" id="pet-dialog">主人今天也要加油哦！</div>
+        </div>
+        <div class="pet-actions">
+          <button class="pet-btn" id="btn-pet">🤚 抚摸</button>
+          <button class="pet-btn" id="btn-feed">🍖 喂食</button>
+          <button class="pet-btn" id="btn-dress">👒 换装</button>
+        </div>
+        <div class="section-title">
+          <span>🕸️</span> 六维能力图
+        </div>
+        <div class="radar-wrap">
+          <svg id="radar-svg" viewBox="0 0 200 200" width="200" height="200"></svg>
+        </div>
+        <div class="radar-legend" id="radar-legend"></div>
+        <div class="section-title">
+          <span>💬</span> 和宠物聊天
+        </div>
+        <div class="chat-container" id="chat-container">
+          <div class="chat-messages" id="chat-messages"></div>
+          <div class="chat-input-wrap">
+            <input type="text" id="chat-input" placeholder="和动物伙伴聊聊吧..." maxlength="200">
+            <button class="chat-send" id="chat-send">发送</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 个人中心 -->
+      <section class="page" id="page-profile">
+        <div class="page-header">
+          <h1>个人中心</h1>
+          <p class="subtitle">定制你的自律之旅 ⚙️</p>
+        </div>
+        <div class="profile-card">
+          <div class="profile-row">
+            <label>角色昵称</label>
+            <input type="text" id="input-nickname" placeholder="输入你的昵称" maxlength="12">
+          </div>
+          <div class="profile-row">
+            <label>宠物昵称</label>
+            <input type="text" id="input-petname" placeholder="输入宠物名字" maxlength="12">
+          </div>
+          <div class="profile-row">
+            <label>宠物类型</label>
+            <select id="select-pet-type">
+              <option value="dog">🐶 小狗</option>
+              <option value="cat">🐱 小猫</option>
+              <option value="fox">🦊 小狐狸</option>
+              <option value="panda">🐼 小熊猫</option>
+            </select>
+          </div>
+          <button class="btn-save" id="btn-save-profile">💾 保存设置</button>
+        </div>
+
+        <div class="section-title">
+          <span>🛡️</span> 我的背包
+        </div>
+        <div class="inventory-grid" id="inventory-grid"></div>
+
+        <div class="section-title">
+          <span>📝</span> 补签昨日
+        </div>
+        <div class="resign-card" id="resign-card">
+          <div class="review-empty">加载中...</div>
+        </div>
+
+        <div class="section-title">
+          <span>📝</span> 任务管理
+        </div>
+        <div class="custom-tasks" id="custom-tasks"></div>
+        <div class="add-task-form">
+          <input type="text" id="new-task-name" placeholder="任务名称" maxlength="20">
+          <select id="new-task-dim">
+            <option value="academic">📚 学术勤勉</option>
+            <option value="physical">🏃 体能活力</option>
+            <option value="routine">🌙 作息规律</option>
+            <option value="interest">🎨 兴趣拓展</option>
+            <option value="mindfulness">🧘 正念休息</option>
+            <option value="social">🤝 社交协作</option>
+          </select>
+          <select id="new-task-category">
+            <option value="study">📚 学习副本</option>
+            <option value="life">🌙 生活副本</option>
+            <option value="health">🏃 健康副本</option>
+          </select>
+          <button class="btn-add" id="btn-add-task">➕ 添加</button>
+        </div>
+
+        <button class="btn-danger" id="btn-reset-tasks" style="margin-bottom:10px;background:var(--info);border-color:var(--info);">📋 重置任务列表</button>
+        <button class="btn-danger" id="btn-reset">🗑️ 重置所有数据</button>
+      </section>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="nav-btn active" data-page="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">首页</span>
+      </button>
+      <button class="nav-btn" data-page="tasks">
+        <span class="nav-icon">📋</span>
+        <span class="nav-label">任务</span>
+      </button>
+      <button class="nav-btn" data-page="review">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">复盘</span>
+      </button>
+      <button class="nav-btn" data-page="achievements">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-label">成就</span>
+      </button>
+      <button class="nav-btn" data-page="pet">
+        <span class="nav-icon">🐾</span>
+        <span class="nav-label">宠物</span>
+      </button>
+      <button class="nav-btn" data-page="profile">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">我的</span>
+      </button>
+    </nav>
+
+    <!-- 弹窗层 -->
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="modal" id="levelup-modal">
+      <div class="modal-content levelup-content">
+        <div class="levelup-title">🎉 升级啦！</div>
+        <div class="levelup-lvl" id="levelup-lvl">Lv.2</div>
+        <div class="levelup-text" id="levelup-text">称号晋升：普通学子</div>
+        <button class="btn-ok" id="btn-levelup-ok">太棒了！</button>
+      </div>
+    </div>
+
+    <div class="modal" id="dress-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>👒 装扮商店</h3>
+          <button class="modal-close" id="close-dress">✕</button>
+        </div>
+        <div class="dress-grid" id="dress-grid"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="confirm-modal">
+      <div class="modal-content">
+        <div class="modal-text" id="confirm-text">确定要重置所有数据吗？</div>
+        <div class="modal-btns">
+          <button class="btn-cancel" id="btn-cancel">取消</button>
+          <button class="btn-confirm" id="btn-confirm">确定</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 浮动提示 -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+const Utils = {
+  toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2000);
+  },
+
+  showModal(id) {
+    document.getElementById('modal-overlay').classList.add('show');
+    document.getElementById(id).classList.add('show');
+  },
+
+  hideModal(id) {
+    document.getElementById('modal-overlay').classList.remove('show');
+    if (id) document.getElementById(id).classList.remove('show');
+    else document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show'));
+  },
+
+  floatText(text, x, y, color = '#2ecc71') {
+    const el = document.createElement('div');
+    el.className = 'float-text';
+    el.textContent = text;
+    el.style.color = color;
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1000);
+  },
+
+  today() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  },
+
+  clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  },
+
+  rand(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+};
+
+document.getElementById('modal-overlay').addEventListener('click', () => Utils.hideModal());
+document.getElementById('close-dress').addEventListener('click', () => Utils.hideModal('dress-modal'));
+
+</script>
+  <script>
+const STORAGE_KEY = 'self_discipline_game_v1';
+
+const DEFAULT_TASKS = [
+  { id: 't1', name: '按时上课签到', icon: '📖', category: 'study', dim: 'academic', done: false, builtIn: true, enabled: true },
+  { id: 't2', name: '晚自习/自习达标', icon: '📝', category: 'study', dim: 'academic', done: false, builtIn: true, enabled: true },
+  { id: 't3', name: '作业按时完成', icon: '✅', category: 'study', dim: 'academic', done: false, builtIn: true, enabled: true },
+  { id: 't4', name: '背单词/刷题', icon: '🔤', category: 'study', dim: 'academic', done: false, builtIn: true, enabled: true },
+  { id: 't5', name: '早睡早起', icon: '🌙', category: 'life', dim: 'routine', done: false, builtIn: true, enabled: true },
+  { id: 't6', name: '三餐规律', icon: '🍱', category: 'life', dim: 'routine', done: false, builtIn: true, enabled: true },
+  { id: 't7', name: '个人内务整理', icon: '🧹', category: 'life', dim: 'routine', done: false, builtIn: true, enabled: true },
+  { id: 't8', name: '每日运动/步数', icon: '🏃', category: 'health', dim: 'physical', done: false, builtIn: true, enabled: true },
+  { id: 't9', name: '主动休息放松', icon: '🧘', category: 'health', dim: 'mindfulness', done: false, builtIn: true, enabled: true },
+  { id: 't10', name: '阅读课外书', icon: '📕', category: 'life', dim: 'interest', done: false, builtIn: true, enabled: true },
+  { id: 't11', name: '发展兴趣爱好', icon: '🎸', category: 'life', dim: 'interest', done: false, builtIn: true, enabled: true },
+  { id: 't12', name: '和朋友交流互动', icon: '💬', category: 'life', dim: 'social', done: false, builtIn: true, enabled: true },
+  { id: 't13', name: '帮助同学或协作', icon: '🤝', category: 'life', dim: 'social', done: false, builtIn: true, enabled: true },
+];
+
+const PET_TYPES = {
+  dog: { emoji: '🐶', name: '小狗' },
+  cat: { emoji: '🐱', name: '小猫' },
+  fox: { emoji: '🦊', name: '小狐狸' },
+  panda: { emoji: '🐼', name: '小熊猫' }
+};
+
+const DRESS_ITEMS = [
+  { id: 'd1', name: '小皇冠', emoji: '👑', slot: 'head', price: 50, unlock: null },
+  { id: 'd2', name: '墨镜', emoji: '🕶️', slot: 'head', price: 30, unlock: null },
+  { id: 'd3', name: '学士帽', emoji: '🎓', slot: 'head', price: 80, unlock: null },
+  { id: 'd4', name: '红领巾', emoji: '🧣', slot: 'body', price: 20, unlock: null },
+  { id: 'd5', name: '背包', emoji: '🎒', slot: 'body', price: 40, unlock: null },
+  { id: 'd6', name: '领结', emoji: '🎀', slot: 'body', price: 25, unlock: null },
+  { id: 'd7', name: '星星光环', emoji: '✨', slot: 'fx', price: 100, unlock: null },
+  { id: 'd8', name: '彩虹', emoji: '🌈', slot: 'fx', price: 120, unlock: null },
+  { id: 'd9', name: '运动头带', emoji: '🔴', slot: 'head', price: 0, unlock: 'sport30' },
+  { id: 'd10', name: '学霸眼镜', emoji: '👓', slot: 'head', price: 0, unlock: 'study30' },
+];
+
+const ACHIEVEMENTS = [
+  { id: 'a1', name: '初出茅庐', desc: '升到Lv.2', icon: '🌱', check: d => d.level >= 2 },
+  { id: 'a2', name: '渐入佳境', desc: '升到Lv.5', icon: '🌿', check: d => d.level >= 5 },
+  { id: 'a3', name: '自律大神', desc: '升到Lv.10', icon: '🌳', check: d => d.level >= 10 },
+  { id: 'a4', name: '三日坚持', desc: '连续活跃3天', icon: '🔥', check: d => d.streak >= 3 },
+  { id: 'a5', name: '一周战士', desc: '连续活跃7天', icon: '⚡', check: d => d.streak >= 7 },
+  { id: 'a6', name: '月度达人', desc: '连续活跃30天', icon: '🌟', check: d => d.streak >= 30 },
+  { id: 'a7', name: '百任务斩', desc: '累计完成100个任务', icon: '⚔️', check: d => (d.totalTasksDone || 0) >= 100 },
+  { id: 'a8', name: '金币大亨', desc: '累计获得500金币', icon: '💰', check: d => (d.totalGold || 0) >= 500 },
+  { id: 'a9', name: '六边形战士', desc: '六维全部超过60', icon: '🔷', check: d => Object.values(d.dimensions || {}).every(v => v >= 60) },
+  { id: 'a10', name: '宠物成年礼', desc: '宠物进入成年期', icon: '🎂', check: d => (d.pet?.stage || '') === 'adult' },
+  { id: 'a11', name: '装扮收藏家', desc: '解锁5件装扮', icon: '👗', check: d => Object.keys(d.pet?.ownedDress || {}).length >= 5 },
+  { id: 'a12', name: '全勤奖', desc: '单日完成全部任务', icon: '🏆', check: d => d.history?.some(h => h.rate === 1) },
+  { id: 'a13', name: '一周全勤', desc: '连续7天每天完成全部任务', icon: '🛡️', check: d => checkConsecutiveFullAttendance(d.history, 7) },
+  { id: 'a14', name: '月度全勤', desc: '连续30天每天完成全部任务', icon: '👑', check: d => checkConsecutiveFullAttendance(d.history, 30) },
+  { id: 'a15', name: '补签达人', desc: '使用补签功能累计3次', icon: '📝', check: d => (d.resignCount || 0) >= 3 },
+  { id: 'a16', name: '绝地反击', desc: '连续失败3天后，连续3天全勤', icon: '⚡', check: d => checkComeback(d.history) },
+  { id: 'a17', name: '保护卡护体', desc: '使用保护卡成功抵挡扣分累计5次', icon: '🛡️', check: d => (d.shieldUsedCount || 0) >= 5 },
+  { id: 'a18', name: '学习狂魔', desc: '学习副本累计完成50个任务', icon: '📚', check: d => (d.categoryDoneCount?.study || 0) >= 50 },
+  { id: 'a19', name: '生活管家', desc: '生活副本累计完成50个任务', icon: '🏠', check: d => (d.categoryDoneCount?.life || 0) >= 50 },
+  { id: 'a20', name: '健康卫士', desc: '健康副本累计完成50个任务', icon: '💪', check: d => (d.categoryDoneCount?.health || 0) >= 50 },
+  { id: 'a21', name: '自定义创造者', desc: '创建并完成10个自定义任务', icon: '✨', check: d => (d.customTasksDone || 0) >= 10 },
+];
+
+const DIMENSION_LABELS = {
+  academic: '学术勤勉',
+  physical: '体能活力',
+  routine: '作息规律',
+  interest: '兴趣拓展',
+  mindfulness: '正念休息',
+  social: '社交协作'
+};
+
+const DIMENSION_COLORS = {
+  academic: '#3498db',
+  physical: '#e74c3c',
+  routine: '#9b59b6',
+  interest: '#f39c12',
+  mindfulness: '#2ecc71',
+  social: '#1abc9c'
+};
+
+function getInitialData() {
+  return {
+    nickname: '自律萌新',
+    title: '入学第一天',
+    level: 1,
+    exp: 0,
+    power: 100,
+    gold: 50,
+    streak: 0,
+    maxStreak: 0,
+    totalTasksDone: 0,
+    totalGold: 50,
+    activeDays: 0,
+    lastActiveDate: null,
+    tasks: Utils.clone(DEFAULT_TASKS),
+    dimensions: { academic: 20, physical: 20, routine: 20, interest: 20, mindfulness: 20, social: 20 },
+    pet: {
+      type: 'dog',
+      name: '小白',
+      stage: 'baby',
+      personality: '活泼型',
+      equipped: {},
+      ownedDress: {}
+    },
+    history: [],
+    achievements: {},
+    lastCheckDate: null,
+    reviewGeneratedDate: null,
+    inventory: [],
+    milestoneClaimed: [],
+    weeklyReports: [],
+    lastShieldPurchase: null,
+    lastResignDate: null,
+    resignCount: 0,
+    shieldUsedCount: 0,
+    shieldPurchaseCount: 0,
+    categoryDoneCount: { study: 0, life: 0, health: 0 },
+    customTaskSlots: 2,
+    customTasksDone: 0,
+    hasFrame50: false,
+    shieldActive: false,
+    todayShieldPurchaseCount: 0
+  };
+}
+
+function getSimulatedData() {
+  var d = new Date();
+  var today = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  return {
+    nickname: '自律萌新', title: '自律大神', level: 10, exp: 1050, power: 820, gold: 620,
+    streak: 10, maxStreak: 10, totalTasksDone: 82, totalGold: 620, activeDays: 10,
+    lastActiveDate: today,
+    tasks: Utils.clone(DEFAULT_TASKS),
+    dimensions: { academic: 96, physical: 60, routine: 100, interest: 44, mindfulness: 56, social: 36 },
+    pet: { type: 'dog', name: '小白', stage: 'teen', personality: '学霸型', equipped: {}, ownedDress: {} },
+    history: [
+      { date: shiftDate(-9), done:6, total:13, rate:0.46, power:148, exp:60, doneList:['t4','t7','t8','t5','t9','t10'], undoneList:['t1','t2','t3','t6','t11','t12','t13'], penalized:true },
+      { date: shiftDate(-8), done:7, total:13, rate:0.54, power:195, exp:130, doneList:['t1','t8','t3','t6','t4','t10','t11'], undoneList:['t2','t5','t7','t9','t12','t13'], penalized:true },
+      { date: shiftDate(-7), done:4, total:13, rate:0.31, power:210, exp:165, doneList:['t3','t5','t7','t8'], undoneList:['t1','t2','t4','t6','t9','t10','t11','t12','t13'], penalized:true },
+      { date: shiftDate(-6), done:8, total:13, rate:0.62, power:272, exp:258, doneList:['t5','t4','t2','t9','t1','t6','t10','t12'], undoneList:['t3','t7','t8','t11','t13'], penalized:true },
+      { date: shiftDate(-5), done:8, total:13, rate:0.62, power:335, exp:355, doneList:['t6','t7','t8','t1','t2','t5','t11','t12'], undoneList:['t3','t4','t9','t10','t13'], penalized:true },
+      { date: shiftDate(-4), done:6, total:13, rate:0.46, power:370, exp:415, doneList:['t5','t4','t9','t8','t10','t12'], undoneList:['t1','t2','t3','t6','t7','t11','t13'], penalized:true },
+      { date: shiftDate(-3), done:9, total:13, rate:0.69, power:448, exp:528, doneList:['t1','t2','t8','t7','t9','t3','t10','t11','t12'], undoneList:['t4','t5','t6','t13'], penalized:true },
+      { date: shiftDate(-2), done:13, total:13, rate:1, power:600, exp:712, doneList:['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10','t11','t12','t13'], undoneList:[], penalized:false },
+      { date: shiftDate(-1), done:11, total:13, rate:0.85, power:745, exp:912, doneList:['t2','t4','t5','t6','t7','t8','t9','t10','t11','t12','t13'], undoneList:['t1','t3'], penalized:true },
+      { date: today, done:10, total:13, rate:0.77, power:820, exp:1050, doneList:['t2','t4','t5','t7','t8','t9','t10','t11','t12','t13'], undoneList:['t1','t3','t6'], penalized:false }
+    ],
+    achievements: { a4:{unlocked:true,date:shiftDate(-7)}, a1:{unlocked:true,date:shiftDate(-5)}, a5:{unlocked:true,date:shiftDate(-3)}, a12:{unlocked:true,date:shiftDate(-2)}, a2:{unlocked:true,date:shiftDate(-1)} },
+    categoryDoneCount: { study:22, life:44, health:16 },
+    lastCheckDate: today, reviewGeneratedDate: null, lastDecayDate: today,
+    inventory: [], milestoneClaimed: [], weeklyReports: [],
+    lastShieldPurchase: null, lastResignDate: null,
+    resignCount: 0, shieldUsedCount: 0, shieldPurchaseCount: 0,
+    customTaskSlots: 2, customTasksDone: 0, hasFrame50: false,
+    shieldActive: false, todayShieldPurchaseCount: 0
+  };
+}
+
+function shiftDate(offset) {
+  var d = new Date();
+  d.setDate(d.getDate() + offset);
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function loadData() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return getSimulatedData();
+    const data = JSON.parse(raw);
+    const defaults = getInitialData();
+    const merged = Object.assign({}, defaults, data);
+    if (data.pet) merged.pet = Object.assign({}, defaults.pet, data.pet);
+    if (data.dimensions) merged.dimensions = Object.assign({}, defaults.dimensions, data.dimensions);
+    if (!merged.pet.type) merged.pet.type = 'dog';
+    if (!Array.isArray(merged.tasks) || merged.tasks.length === 0) {
+      merged.tasks = Utils.clone(DEFAULT_TASKS);
+    } else {
+      repairTasks(merged.tasks);
+    }
+    if (Array.isArray(merged.history)) {
+      merged.history.forEach(h => {
+        if (h.penalized === undefined) h.penalized = false;
+      });
+    }
+    if (merged.todayShieldPurchaseCount === undefined) merged.todayShieldPurchaseCount = 0;
+    if (!merged.customTaskSlots) merged.customTaskSlots = defaults.customTaskSlots;
+    return merged;
+  } catch (e) {
+    return getSimulatedData();
+  }
+}
+
+function saveData(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function resetData() {
+  localStorage.removeItem(STORAGE_KEY);
+  if (typeof Game !== 'undefined' && Game) Game.data = null;
+  return getInitialData();
+}
+
+function repairTasks(tasks) {
+  const existingIds = new Set(tasks.map(t => t.id));
+  DEFAULT_TASKS.forEach(t => {
+    if (!existingIds.has(t.id)) {
+      tasks.push(Utils.clone(t));
+    }
+  });
+  return tasks;
+}
+
+function getLevelInfo(exp) {
+  if (exp < 200) return { level: 1, title: '萌新自律', next: 200, name: '萌新自律' };
+  if (exp < 500) return { level: Math.floor((exp - 200) / 100) + 2, title: '普通学子', next: 500, name: '普通学子' };
+  if (exp < 1000) return { level: Math.floor((exp - 500) / 100) + 5, title: '精进学习者', next: 1000, name: '精进学习者' };
+  if (exp < 2000) return { level: Math.floor((exp - 1000) / 100) + 10, title: '自律大神', next: 2000, name: '自律大神' };
+  return { level: Math.floor((exp - 2000) / 200) + 20, title: '极致学霸', next: Infinity, name: '极致学霸' };
+}
+
+function getStreakBuff(streak) {
+  if (streak >= 30) return { label: '×3 传说加成', mult: 3 };
+  if (streak >= 7) return { label: '×2 大师加成', mult: 2 };
+  if (streak >= 3) return { label: '×1.5 勇者加成', mult: 1.5 };
+  return { label: '无加成', mult: 1 };
+}
+
+function getPetStage(totalDays, totalTasks) {
+  if (totalDays >= 46 || totalTasks >= 300) return 'adult';
+  if (totalDays >= 15 || totalTasks >= 150) return 'teen';
+  return 'baby';
+}
+
+function getPetStageLabel(stage) {
+  return { baby: '幼崽期', teen: '成长期', adult: '成年期' }[stage] || '幼崽期';
+}
+
+function getTodayShieldPrice(data) {
+  const today = Utils.today();
+  if (data.lastShieldPurchase === today) return null;
+  const todayPurchases = data.todayShieldPurchaseCount || 0;
+  const base = 100;
+  return base * (todayPurchases + 1);
+}
+
+function getShieldCount(data) {
+  const item = data.inventory.find(i => i.id === 'shield_card');
+  return item ? item.count : 0;
+}
+
+function addShield(data, count, purchased) {
+  let item = data.inventory.find(i => i.id === 'shield_card');
+  if (!item) {
+    item = { id: 'shield_card', name: '免伤护盾', type: 'consumable', count: 0, purchased: false };
+    data.inventory.push(item);
+  }
+  item.count += count;
+  if (purchased) item.purchased = true;
+}
+
+function consumeShield(data) {
+  const item = data.inventory.find(i => i.id === 'shield_card');
+  if (item && item.count > 0) {
+    item.count -= 1;
+    data.shieldUsedCount += 1;
+    return true;
+  }
+  return false;
+}
+
+function getWeekRange() {
+  const d = new Date();
+  const day = d.getDay();
+  const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+  const monday = new Date(d.setDate(diff));
+  const sunday = new Date(d.setDate(monday.getDate() + 6));
+  const fmt = date => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+  return { start: fmt(monday), end: fmt(sunday) };
+}
+
+function generateWeeklyReport(data) {
+  const week = getWeekRange();
+  const weekHistory = data.history.filter(h => h.date >= week.start && h.date <= week.end);
+  const totalDone = weekHistory.reduce((sum, h) => sum + h.done, 0);
+  const bestDay = weekHistory.length ? weekHistory.reduce((a, b) => a.rate > b.rate ? a : b) : null;
+
+  const catRates = { study: [], life: [], health: [] };
+  weekHistory.forEach(h => {
+    const tasks = data.tasks;
+    ['study', 'life', 'health'].forEach(cat => {
+      const catTasks = tasks.filter(t => t.category === cat && t.enabled);
+      const done = catTasks.filter(t => h.doneList && h.doneList.includes(t.id)).length;
+      const rate = catTasks.length > 0 ? done / catTasks.length : 0;
+      catRates[cat].push(rate);
+    });
+  });
+
+  const avgRates = {
+    study: catRates.study.length ? catRates.study.reduce((a,b)=>a+b,0) / catRates.study.length : 0,
+    life: catRates.life.length ? catRates.life.reduce((a,b)=>a+b,0) / catRates.life.length : 0,
+    health: catRates.health.length ? catRates.health.reduce((a,b)=>a+b,0) / catRates.health.length : 0
+  };
+  const weakestCat = Object.entries(avgRates).sort((a,b)=>a[1]-b[1])[0];
+  const catNames = { study: '学习', life: '生活', health: '健康' };
+  const encouragements = [
+    '自律不是咬牙切齿，而是日复一日的温柔坚持。',
+    '你走过的每一步，都算数。',
+    '本周的表现已经超越了很多人，下一周继续加油！',
+    '成长是螺旋上升的，偶尔的低谷是为了更高的飞跃。',
+    '保持节奏，不急不躁，你正在变得更好。',
+    '坚持本身就是一种胜利，你已经很棒了！',
+    '每一个完成的task，都是对未来的自己最好的投资。',
+    '本周辛苦了，休息一下，下周再战！'
+  ];
+
+  return {
+    weekStart: week.start,
+    weekEnd: week.end,
+    totalDone,
+    bestDay: bestDay ? `${bestDay.date}（完成率 ${Math.round(bestDay.rate*100)}%）` : '无',
+    weakestCat: weakestCat ? `${catNames[weakestCat[0]]}（平均完成率 ${Math.round(weakestCat[1]*100)}%）` : '无',
+    encouragement: Utils.rand(encouragements)
+  };
+}
+
+function checkMilestones(data) {
+  const rewards = [];
+  if (data.streak >= 7 && !data.milestoneClaimed.includes('7day')) {
+    data.milestoneClaimed.push('7day');
+    data.gold += 50;
+    data.totalGold += 50;
+    rewards.push('连登7天：获得50金币，解锁称号后缀「·萌芽」');
+  }
+  if (data.streak >= 21 && !data.milestoneClaimed.includes('21day') && data.customTaskSlots < 10) {
+    data.milestoneClaimed.push('21day');
+    data.customTaskSlots += 1;
+    rewards.push('连登21天：增加1个自定义任务槽位');
+  }
+  if (data.streak >= 50 && !data.milestoneClaimed.includes('50day')) {
+    data.milestoneClaimed.push('50day');
+    data.hasFrame50 = true;
+    rewards.push('连登50天：解锁限定头像框');
+  }
+  return rewards;
+}
+
+function getResignStatus(data) {
+  const today = Utils.today();
+  const yesterday = (() => { const d = new Date(); d.setDate(d.getDate()-1); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; })();
+  const canResign = data.lastResignDate !== today && data.history.some(h => h.date === yesterday);
+  const yesterdayHist = data.history.find(h => h.date === yesterday);
+  return { canResign, yesterday, yesterdayHist };
+}
+
+function checkConsecutiveFullAttendance(history, days) {
+  if (!history || history.length < days) return false;
+  const sorted = [...history].sort((a,b) => a.date.localeCompare(b.date));
+  for (let i = days - 1; i < sorted.length; i++) {
+    const slice = sorted.slice(i - days + 1, i + 1);
+    if (slice.every(h => h.rate === 1)) return true;
+  }
+  return false;
+}
+
+function checkComeback(history) {
+  if (!history || history.length < 6) return false;
+  const sorted = [...history].sort((a,b) => a.date.localeCompare(b.date));
+  for (let i = 5; i < sorted.length; i++) {
+    const first3 = sorted.slice(i - 5, i - 2);
+    const next3 = sorted.slice(i - 2, i + 1);
+    if (first3.every(h => h.rate < 0.4) && next3.every(h => h.rate === 1)) return true;
+  }
+  return false;
+}
+
+</script>
+  <script>
+const Game = {
+  data: null,
+  levelUpTimer: null,
+
+  init(data) {
+    this.data = data;
+    this.dailyCheck();
+    this.applyDecay();
+    this.checkStreak();
+    this.updatePetStage();
+  },
+
+  dailyCheck() {
+    const today = Utils.today();
+    if (this.data.lastCheckDate === today) return;
+
+    const yesterday = this.getYesterday();
+    const hasYesterday = this.data.history.some(h => h.date === yesterday);
+    const hasTodayActivity = this.data.lastActiveDate === today;
+
+    if (!hasYesterday && !hasTodayActivity && this.data.lastCheckDate) {
+      this.data.streak = 0;
+    }
+
+    this.data.lastCheckDate = today;
+    this.resetDailyTasks();
+    this.tryGenerateReview(yesterday);
+    this.applyPenalty();
+    this.weeklyMondayCheck(today);
+    saveData(this.data);
+  },
+
+  weeklyMondayCheck(today) {
+    const d = new Date();
+    if (d.getDay() !== 1) return;
+    const thisMonday = today;
+    const lastReport = this.data.weeklyReports[this.data.weeklyReports.length - 1];
+    if (!lastReport || lastReport.weekStart !== thisMonday) {
+      const report = generateWeeklyReport(this.data);
+      this.data.weeklyReports.push(report);
+      if (this.data.weeklyReports.length > 4) this.data.weeklyReports.shift();
+      addShield(this.data, 1, false);
+      const milestoneRewards = checkMilestones(this.data);
+      if (milestoneRewards.length) {
+        milestoneRewards.forEach(r => Utils.toast('🎁 ' + r));
+      }
+      saveData(this.data);
+    }
+  },
+
+  applyPenalty() {
+    const yesterday = this.getYesterday();
+    const hist = this.data.history.find(h => h.date === yesterday);
+    if (!hist || hist.penalized || !hist.undoneList || !hist.undoneList.length) return;
+    const count = hist.undoneList.length;
+    const powerLoss = 5 * count;
+    const expLoss = 3 * count;
+
+    if (this.data.shieldActive) {
+      this.data.shieldActive = false;
+      Utils.toast(`🛡️ 保护卡生效！抵挡了 ${count} 个未完成任务带来的反击（-${powerLoss} 战力、-${expLoss} 经验）`);
+    } else {
+      this.data.power = Math.max(0, this.data.power - powerLoss);
+      this.data.exp = Math.max(0, this.data.exp - expLoss);
+      Utils.toast(`👾 昨日被怪物反击！漏做 ${count} 个任务，扣除 ${powerLoss} 战力、${expLoss} 经验`);
+    }
+    hist.penalized = true;
+    saveData(this.data);
+  },
+
+  getYesterday() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  },
+
+  resetDailyTasks() {
+    this.data.tasks.forEach(t => { t.done = false; });
+    this.data.todayShieldPurchaseCount = 0;
+  },
+
+  tryGenerateReview(date) {
+    if (!date || this.data.reviewGeneratedDate === date) return;
+    const hist = this.data.history.find(h => h.date === date);
+    if (hist) {
+      Review.generate(hist);
+      this.data.reviewGeneratedDate = date;
+    }
+  },
+
+  applyDecay() {
+    const today = Utils.today();
+    if (this.data.lastDecayDate === today) return;
+    for (const key in this.data.dimensions) {
+      const tasksDoneToday = this.data.tasks.filter(t => t.done && t.dim === key).length;
+      if (tasksDoneToday === 0) {
+        this.data.dimensions[key] = Math.max(0, this.data.dimensions[key] - 0.5);
+      }
+    }
+    this.data.lastDecayDate = today;
+    saveData(this.data);
+  },
+
+  checkStreak() {
+    const today = Utils.today();
+    if (this.data.lastActiveDate === today) return;
+
+    const yesterday = this.getYesterday();
+    if (this.data.lastActiveDate !== yesterday && this.data.lastActiveDate !== today) {
+      this.data.streak = 0;
+    }
+  },
+
+  updatePetStage() {
+    const stage = getPetStage(this.data.activeDays, this.data.totalTasksDone);
+    this.data.pet.stage = stage;
+  },
+
+  doTask(taskId, btnEl) {
+    const task = this.data.tasks.find(t => t.id === taskId);
+    if (!task || task.done) return;
+
+    task.done = true;
+    const buff = getStreakBuff(this.data.streak);
+    const mult = buff.mult;
+
+    const expGain = Math.round(10 * mult);
+    const goldGain = Math.round(5 * buff.mult);
+    const powerGain = Math.round(8 * buff.mult);
+    const dimGain = 4;
+
+    const oldLevel = getLevelInfo(this.data.exp).level;
+    this.data.exp += expGain;
+    this.data.gold += goldGain;
+    this.data.power += powerGain;
+    this.data.totalGold += goldGain;
+    this.data.totalTasksDone += 1;
+    this.data.dimensions[task.dim] = Math.min(100, this.data.dimensions[task.dim] + dimGain);
+
+    const newLevelInfo = getLevelInfo(this.data.exp);
+    const newLevel = newLevelInfo.level;
+
+    if (newLevel > oldLevel) {
+      this.data.level = newLevel;
+      this.data.title = newLevelInfo.title;
+      if (this.levelUpTimer) clearTimeout(this.levelUpTimer);
+      this.levelUpTimer = setTimeout(() => {
+        document.getElementById('levelup-lvl').textContent = 'Lv.' + newLevel;
+        document.getElementById('levelup-text').textContent = '称号晋升：' + newLevelInfo.name;
+        Utils.showModal('levelup-modal');
+        this.levelUpTimer = null;
+      }, 400);
+    }
+
+    this.data.categoryDoneCount[task.category] = (this.data.categoryDoneCount[task.category] || 0) + 1;
+    if (!task.builtIn) this.data.customTasksDone = (this.data.customTasksDone || 0) + 1;
+    this.updateActivity();
+    this.updatePetStage();
+    this.checkAchievements();
+    saveData(this.data);
+
+    if (btnEl) {
+      const rect = btnEl.getBoundingClientRect();
+      Utils.floatText(`+${expGain} 经验`, rect.left + rect.width/2, rect.top, '#f1c40f');
+      setTimeout(() => Utils.floatText(`+${goldGain} 金币`, rect.left + rect.width/2, rect.top - 20, '#f39c12'), 100);
+      setTimeout(() => Utils.floatText(`+${powerGain} 战力`, rect.left + rect.width/2, rect.top - 40, '#e74c3c'), 200);
+    }
+
+    Utils.toast(`完成「${task.name}」获得奖励！`);
+    return true;
+  },
+
+  updateActivity() {
+    const today = Utils.today();
+    if (this.data.lastActiveDate === today) return;
+
+    const yesterday = this.getYesterday();
+    const wasActiveYesterday = this.data.lastActiveDate === yesterday;
+
+    this.data.lastActiveDate = today;
+    this.data.activeDays += 1;
+
+    if (wasActiveYesterday) {
+      this.data.streak += 1;
+    } else {
+      this.data.streak = 1;
+    }
+    if (this.data.streak > this.data.maxStreak) this.data.maxStreak = this.data.streak;
+  },
+
+  saveDayHistory() {
+    const today = Utils.today();
+    const enabled = this.data.tasks.filter(t => t.enabled);
+    const total = enabled.length;
+    const done = enabled.filter(t => t.done).length;
+    const rate = total > 0 ? done / total : 0;
+    const doneList = enabled.filter(t => t.done).map(t => t.id);
+    const undoneList = enabled.filter(t => !t.done).map(t => t.id);
+
+    const existing = this.data.history.find(h => h.date === today);
+    if (existing) {
+      existing.done = done;
+      existing.total = total;
+      existing.rate = rate;
+      existing.doneList = doneList;
+      existing.undoneList = undoneList;
+      existing.power = this.data.power;
+      existing.exp = this.data.exp;
+    } else {
+      this.data.history.push({ date: today, done, total, rate, power: this.data.power, exp: this.data.exp, doneList, undoneList, penalized: false });
+    }
+    if (this.data.history.length > 60) this.data.history.shift();
+    saveData(this.data);
+    this.checkAchievements();
+  },
+
+  checkAchievements() {
+    ACHIEVEMENTS.forEach(ach => {
+      if (this.data.achievements[ach.id]) return;
+      if (ach.check(this.data)) {
+        this.data.achievements[ach.id] = { unlocked: true, date: Utils.today() };
+        Utils.toast(`🏆 解锁成就：${ach.name}`);
+        this.giveAchievementReward(ach.id);
+        saveData(this.data);
+      }
+    });
+  },
+
+  giveAchievementReward(achId) {
+    const d = this.data;
+    switch (achId) {
+      case 'a13':
+        addShield(d, 1, false);
+        Utils.toast('🛡️ 奖励：免伤护盾 ×1');
+        break;
+      case 'a14':
+        d.title = '自律王者';
+        Utils.toast('👑 奖励：称号「自律王者」');
+        break;
+      case 'a15':
+        d.gold += 100; d.totalGold += 100;
+        Utils.toast('🪙 奖励：金币 +100');
+        break;
+      case 'a16': {
+        let item = d.inventory.find(i => i.id === 'exp_double');
+        if (!item) { item = { id: 'exp_double', name: '双倍经验卡', type: 'consumable', count: 0 }; d.inventory.push(item); }
+        item.count += 1;
+        Utils.toast('⚡ 奖励：双倍经验卡 ×1');
+        break;
+      }
+      case 'a17':
+        Utils.toast('🛡️ 奖励：成就勋章「不破金身」');
+        break;
+      case 'a18':
+        d.exp += 500;
+        Utils.toast('⭐ 奖励：经验 +500');
+        break;
+      case 'a19':
+        d.gold += 300; d.totalGold += 300;
+        Utils.toast('🪙 奖励：金币 +300');
+        break;
+      case 'a20':
+        d.power += 100;
+        Utils.toast('⚔️ 奖励：战力 +100');
+        break;
+      case 'a21':
+        if (d.customTaskSlots < 10) { d.customTaskSlots += 1; Utils.toast('📝 奖励：自定义任务槽位 +1'); }
+        break;
+    }
+  },
+
+  getDifficultyAdjustment() {
+    const recent = this.data.history.slice(-3);
+    if (recent.length < 2) return 0;
+    const rates = recent.map(h => h.rate);
+    if (rates.every(r => r >= 1)) return +1;
+    if (rates.slice(-2).every(r => r < 0.4)) return -1;
+    return 0;
+  },
+
+  buyShield() {
+    const today = Utils.today();
+    if (this.data.lastShieldPurchase === today) {
+      Utils.toast('🛡️ 今日已购买过保护卡，明天再来吧');
+      return false;
+    }
+    const price = getTodayShieldPrice(this.data);
+    if (price === null) {
+      Utils.toast('🛡️ 今日已购买过保护卡');
+      return false;
+    }
+    if (this.data.gold < price) {
+      Utils.toast(`🪙 金币不足，购买保护卡需要 ${price} 金币`);
+      return false;
+    }
+    this.data.gold -= price;
+    addShield(this.data, 1, true);
+    this.data.shieldPurchaseCount = (this.data.shieldPurchaseCount || 0) + 1;
+    this.data.todayShieldPurchaseCount = (this.data.todayShieldPurchaseCount || 0) + 1;
+    this.data.lastShieldPurchase = today;
+    saveData(this.data);
+    Utils.toast(`🛡️ 购买保护卡成功！消耗 ${price} 金币`);
+    App.renderHeader();
+    return true;
+  },
+
+  useShield() {
+    if (this.data.shieldActive) {
+      Utils.toast('🛡️ 保护卡已激活，无需重复启用');
+      return false;
+    }
+    if (consumeShield(this.data)) {
+      this.data.shieldActive = true;
+      saveData(this.data);
+      Utils.toast('🛡️ 免伤护盾已激活，抵挡一次扣分！');
+      return true;
+    }
+    Utils.toast('🛡️ 没有可用的免伤护盾');
+    return false;
+  },
+
+  resignTask(taskId) {
+    const { canResign, yesterday, yesterdayHist } = getResignStatus(this.data);
+    if (!canResign) {
+      Utils.toast('❌ 今日无法补签，只能补签昨天的任务');
+      return false;
+    }
+    if (!yesterdayHist || !yesterdayHist.undoneList || !yesterdayHist.undoneList.includes(taskId)) {
+      Utils.toast('❌ 该任务昨天已完成或不存在');
+      return false;
+    }
+    if (this.data.gold < 100) {
+      Utils.toast('🪙 金币不足，补签需要100金币');
+      return false;
+    }
+
+    this.data.gold -= 100;
+    this.data.resignCount += 1;
+    this.data.lastResignDate = Utils.today();
+
+    const yesterdayEntry = this.data.history.find(h => h.date === yesterday);
+    if (yesterdayEntry) {
+      yesterdayEntry.undoneList = yesterdayEntry.undoneList.filter(id => id !== taskId);
+      if (!yesterdayEntry.doneList) yesterdayEntry.doneList = [];
+      if (!yesterdayEntry.doneList.includes(taskId)) yesterdayEntry.doneList.push(taskId);
+      yesterdayEntry.done += 1;
+      yesterdayEntry.rate = yesterdayEntry.total > 0 ? yesterdayEntry.done / yesterdayEntry.total : 0;
+    }
+
+    saveData(this.data);
+    Utils.toast('✅ 补签成功！连登天数保持连续');
+    App.renderHeader();
+    return true;
+  }
+};
+
+document.getElementById('btn-levelup-ok').addEventListener('click', () => Utils.hideModal('levelup-modal'));
+
+</script>
+  <script>
+const Tasks = {
+  currentTab: 'study',
+
+  render() {
+    const container = document.getElementById('task-list');
+    const tabTasks = Game.data.tasks.filter(t => t.enabled && t.category === this.currentTab);
+    container.innerHTML = tabTasks.map(t => this.buildCard(t)).join('');
+    this.bind(container);
+    this.updateSummary();
+  },
+
+  renderHome() {
+    const container = document.getElementById('home-task-list');
+    const pending = Game.data.tasks.filter(t => t.enabled && !t.done).slice(0, 4);
+    if (pending.length === 0) {
+      container.innerHTML = '<div style="text-align:center;color:var(--text-light);padding:16px;">🎉 今日任务全部完成！</div>';
+      return;
+    }
+    container.innerHTML = pending.map(t => this.buildCard(t, true)).join('');
+    this.bind(container);
+  },
+
+  buildCard(t, compact) {
+    const doneClass = t.done ? 'done' : 'undone';
+    const btnText = t.done ? '已完成' : '打卡';
+    return `
+      <div class="task-card" data-id="${t.id}">
+        <div class="task-icon">${t.icon}</div>
+        <div class="task-info">
+          <div class="task-name">${t.name}</div>
+          <div class="task-meta">${DIMENSION_LABELS[t.dim]} <span class="task-dim dim-${t.dim}">${t.dim}</span></div>
+        </div>
+        <button class="task-btn ${doneClass}" ${t.done ? 'disabled' : ''}>${btnText}</button>
+      </div>
+    `;
+  },
+
+  bind(container) {
+    container.querySelectorAll('.task-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const card = e.target.closest('.task-card');
+        const id = card.dataset.id;
+        if (Game.doTask(id, e.target)) {
+          e.target.textContent = '已完成';
+          e.target.classList.remove('undone');
+          e.target.classList.add('done');
+          e.target.disabled = true;
+          Game.saveDayHistory();
+          App.renderHeader();
+          this.updateSummary();
+        }
+      });
+    });
+  },
+
+  switchTab(tab) {
+    this.currentTab = tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    this.render();
+  },
+
+  updateSummary() {
+    const total = Game.data.tasks.filter(t => t.enabled).length;
+    const done = Game.data.tasks.filter(t => t.enabled && t.done).length;
+    const el = document.getElementById('task-summary');
+    if (el) el.textContent = `今日 ${done}/${total} 任务完成`;
+  }
+};
+
+</script>
+  <script>
+const Pet = {
+  PERSONALITIES: {
+    academic: '学霸型',
+    physical: '活力型',
+    interest: '艺术家型',
+    social: '社交达人型',
+    mindfulness: '佛系型',
+    routine: '规律型'
+  },
+
+  LINES: {
+    morning: {
+      academic: ['一日之计在于晨，主人，今日的学习计划已经为你准备好了。', '古人云：学而时习之。新的一天，从专注开始。'],
+      physical: ['早安！今天的阳光超棒，要不要先做个晨跑？', '起床啦！伸个懒腰，动起来才有精神！'],
+      interest: ['早安～今天想创作点什么呢？灵感在等你哦。', '晨光如画，愿你的今天充满色彩。'],
+      social: ['早啊主人！今天有什么校园活动吗？一起去看看吧！', '新的一天，去认识一个新朋友吧～'],
+      mindfulness: ['早，不必着急，先深呼吸三次，再开始今天。', '清晨最适合冥想，主人要试试吗？'],
+      routine: ['早安，规律的一天从按时起床开始，你已经很棒了。']
+    },
+    night: {
+      academic: ['今日事今日毕，若已完成，便安心入眠。', '晚安，睡前回顾一下今天的知识点吧。'],
+      physical: ['累了吧？早点休息，肌肉是在睡眠中生长的哦！', '晚安！明天继续动起来～'],
+      interest: ['晚安，愿梦里也有诗和远方。', '今天的创作很棒，让灵感在梦里继续飞舞吧。'],
+      social: ['晚安！今天和朋友聊得开心吗？', '早点睡，明天才有精神参加社团活动呀～'],
+      mindfulness: ['夜已深，放下手机，让心安静下来。', '睡前冥想5分钟，睡眠质量会好很多哦。'],
+      routine: ['按时睡觉是自律的第一步，晚安主人。']
+    },
+    praise: {
+      academic: ['太厉害了！这就是学霸的专注力和执行力。', '今日所学，皆为明日之基，继续保持。'],
+      physical: ['哇！今天运动量满分，主人你是我见过最棒的！', '流汗的感觉超爽对吧！'],
+      interest: ['今天的你闪闪发光，创作力爆棚！', '你的才华就像星星，越来越亮了。'],
+      social: ['主人今天社交值拉满！人气王就是你～', '帮助别人真的是一件快乐的事呢！'],
+      mindfulness: ['懂得休息的人，才能走得更远。你今天做得很好。', '张弛有度，方为大智慧。'],
+      routine: ['规律的作息是最好的自律，主人真棒。']
+    },
+    sad: {
+      academic: ['今天任务没完成也没关系，明天我们可以一起补回来。', '一时的懈怠不代表失败，调整状态再出发。'],
+      physical: ['今天没运动吗？没关系，哪怕站起来走走也好。', '明天一起去操场吧，我陪你！'],
+      interest: ['创作遇到瓶颈了吗？去散散步，灵感会回来的。', '休息一下，再拿起画笔/乐器也不迟。'],
+      social: ['今天没怎么和人交流吗？偶尔独处也很好。', '如果需要聊天，我一直在这里哦。'],
+      mindfulness: ['感觉累了就休息，这不是摆烂，是爱自己。', '躺平一天也没关系，明天又是新的开始。'],
+      routine: ['作息乱了吗？没关系，今晚按时睡就能调整回来。']
+    },
+    balance: {
+      academic: ['主人已连续学习很久了，去跑两圈或听首歌吧？', '大脑需要休息，效率才会更高哦。'],
+      physical: ['运动很棒，但也别忘了看看书充充电呀～', '肌肉需要休息，今天做做拉伸吧。'],
+      interest: ['创作很投入呢，但记得按时吃饭睡觉哦。', '灵感再强，也要给身体充充电。'],
+      social: ['和朋友玩得很开心吧？也留点时间给自己哦。', '社交消耗能量，独处可以恢复元气。'],
+      mindfulness: ['休息得很好呢，现在该动一动啦，去操场走走？', '静若处子，动若脱兔，平衡才是王道。'],
+      routine: ['作息很规律，其他方面也可以加强一下哦～', '规律是基础，全面发展更精彩。']
+    }
+  },
+
+  calculatePersonality() {
+    const dims = Game.data.dimensions;
+    const sorted = Object.entries(dims).sort((a, b) => b[1] - a[1]);
+    const main = sorted[0][0];
+    const sub = sorted[1] ? sorted[1][0] : main;
+    return { main, sub, label: this.PERSONALITIES[main] || '活泼型' };
+  },
+
+  generateDailyLines(rate, weakDim) {
+    const per = this.calculatePersonality();
+    const hour = new Date().getHours();
+    const lines = [];
+
+    if (hour < 11) lines.push(...this.LINES.morning[per.main]);
+    else if (hour >= 21) lines.push(...this.LINES.night[per.main]);
+
+    if (rate >= 0.8) lines.push(...this.LINES.praise[per.main]);
+    else if (rate <= 0.3) lines.push(...this.LINES.sad[per.main]);
+
+    if (weakDim && Game.data.dimensions[weakDim] < 20) {
+      lines.push(`你的${DIMENSION_LABELS[weakDim]}分有点低，要不要试试${this.getSimpleTask(weakDim)}？`);
+    }
+
+    const maxDim = Object.entries(Game.data.dimensions).sort((a, b) => b[1] - a[1])[0];
+    const minDim = Object.entries(Game.data.dimensions).sort((a, b) => a[1] - b[1])[0];
+    if (maxDim && minDim && maxDim[1] - minDim[1] > 30) {
+      lines.push(...this.LINES.balance[maxDim[0]]);
+    }
+
+    return lines.length ? lines : ['主人，今天想做什么呢？'];
+  },
+
+  getSimpleTask(dim) {
+    const map = {
+      academic: '背5个单词',
+      physical: '站立拉伸1分钟',
+      routine: '今晚11点前放下手机',
+      interest: '听一首喜欢的歌',
+      mindfulness: '闭眼深呼吸5次',
+      social: '给一个朋友发个问候'
+    };
+    return map[dim] || '做一件小事';
+  },
+
+  getBalanceLine() {
+    const dims = Game.data.dimensions;
+    const max = Object.entries(dims).sort((a, b) => b[1] - a[1])[0];
+    const min = Object.entries(dims).sort((a, b) => a[1] - b[1])[0];
+    if (max[1] - min[1] > 30) {
+      return `${DIMENSION_LABELS[max[0]]}很高，但${DIMENSION_LABELS[min[0]]}有点掉队，注意平衡哦～`;
+    }
+    return null;
+  },
+
+  render() {
+    const data = Game.data;
+    const pet = data.pet;
+    const typeInfo = PET_TYPES[pet.type] || PET_TYPES['dog'];
+    const stage = getPetStage(data.activeDays, data.totalTasksDone);
+    pet.stage = stage;
+
+    document.getElementById('pet-emoji').textContent = typeInfo.emoji;
+    document.getElementById('pet-stage-label').textContent = getPetStageLabel(stage);
+    document.getElementById('pet-display-name').textContent = pet.name;
+
+    const per = this.calculatePersonality();
+    pet.personality = per.label;
+    document.getElementById('pet-personality').textContent = '性格：' + per.label;
+
+    const todayRate = this.getTodayRate();
+    const weakDim = Object.entries(data.dimensions).sort((a, b) => a[1] - b[1])[0][0];
+    const msgs = this.generateDailyLines(todayRate, weakDim);
+    const msg = Utils.rand(msgs);
+    document.getElementById('pet-dialog').textContent = msg;
+
+    this.renderRadar();
+    this.renderAccessories();
+
+    const homeMsg = this.getHomeLine(msgs);
+    document.getElementById('pet-message').textContent = homeMsg;
+    document.getElementById('pet-mini').textContent = typeInfo.emoji;
+  },
+
+  getTodayRate() {
+    const enabled = Game.data.tasks.filter(t => t.enabled);
+    if (!enabled.length) return 0;
+    return enabled.filter(t => t.done).length / enabled.length;
+  },
+
+  getHomeLine(msgs) {
+    const hour = new Date().getHours();
+    const per = this.calculatePersonality();
+    if (hour < 11) return Utils.rand(this.LINES.morning[per.main]);
+    if (hour >= 21) return Utils.rand(this.LINES.night[per.main]);
+    return msgs[0] || '主人今天也要加油哦！';
+  },
+
+  renderRadar() {
+    const svg = document.getElementById('radar-svg');
+    const dims = Game.data.dimensions;
+    const keys = ['academic', 'physical', 'routine', 'interest', 'mindfulness', 'social'];
+    const cx = 100, cy = 100, r = 75;
+    const angle = i => -Math.PI / 2 + (Math.PI * 2 / 6) * i;
+
+    let grid = '';
+    for (let level = 1; level <= 5; level++) {
+      const pts = keys.map((_, i) => {
+        const rr = (r / 5) * level;
+        const a = angle(i);
+        return `${cx + rr * Math.cos(a)},${cy + rr * Math.sin(a)}`;
+      }).join(' ');
+      grid += `<polygon points="${pts}" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
+    }
+
+    for (let i = 0; i < 6; i++) {
+      const a = angle(i);
+      const x = cx + r * Math.cos(a);
+      const y = cy + r * Math.sin(a);
+      grid += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+      const lx = cx + (r + 14) * Math.cos(a);
+      const ly = cy + (r + 14) * Math.sin(a);
+      const label = DIMENSION_LABELS[keys[i]];
+      grid += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="#64748b">${label}</text>`;
+    }
+
+    const dataPts = keys.map((k, i) => {
+      const val = Math.min(100, dims[k]);
+      const rr = (val / 100) * r;
+      const a = angle(i);
+      return `${cx + rr * Math.cos(a)},${cy + rr * Math.sin(a)}`;
+    }).join(' ');
+
+    const dataPoly = `<polygon points="${dataPts}" fill="rgba(46,204,113,0.25)" stroke="#2ecc71" stroke-width="2"/>`;
+
+    svg.innerHTML = grid + dataPoly;
+
+    const legend = document.getElementById('radar-legend');
+    legend.innerHTML = keys.map(k => {
+      const val = Math.round(dims[k]);
+      const low = val < 20 ? 'style="color:#e74c3c;font-weight:700;"' : '';
+      return `<div class="legend-item" ${low}><div class="legend-dot" style="background:${DIMENSION_COLORS[k]}"></div>${DIMENSION_LABELS[k]} ${val}</div>`;
+    }).join('');
+  },
+
+  renderAccessories() {
+    const pet = Game.data.pet;
+    const container = document.getElementById('pet-accessories');
+    let html = '';
+    if (pet.equipped.head) html += `<div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:28px;">${pet.equipped.head}</div>`;
+    if (pet.equipped.body) html += `<div style="position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-size:22px;">${pet.equipped.body}</div>`;
+    if (pet.equipped.fx) html += `<div style="position:absolute;top:-20px;right:-10px;font-size:24px;animation:spin 3s linear infinite;">${pet.equipped.fx}</div>`;
+    container.innerHTML = html;
+  },
+
+  interact(type) {
+    const pet = Game.data.pet;
+    if (type === 'pet') {
+      document.getElementById('pet-emoji').classList.add('bounce');
+      setTimeout(() => document.getElementById('pet-emoji').classList.remove('bounce'), 500);
+      Utils.toast('🤚 你摸了摸' + pet.name + '，它很开心！');
+    } else if (type === 'feed') {
+      if (Game.data.gold < 10) {
+        Utils.toast('🍖 金币不足，需要10金币');
+        return;
+      }
+      Game.data.gold -= 10;
+      document.getElementById('pet-emoji').classList.add('bounce');
+      setTimeout(() => document.getElementById('pet-emoji').classList.remove('bounce'), 500);
+      Utils.toast('🍖 喂食成功！' + pet.name + '吃得很香～');
+      App.renderHeader();
+      saveData(Game.data);
+    }
+  },
+
+  openDress() {
+    const grid = document.getElementById('dress-grid');
+    grid.innerHTML = DRESS_ITEMS.map(d => {
+      const owned = !!Game.data.pet.ownedDress[d.id];
+      const equipped = Object.values(Game.data.pet.equipped).includes(d.emoji);
+      const canUnlock = d.unlock ? this.checkUnlock(d.unlock) : true;
+      const canBuy = owned || (canUnlock && Game.data.gold >= d.price);
+      return `
+        <div class="dress-item ${equipped ? 'active' : ''} ${!owned && !canBuy ? 'locked' : ''}" data-id="${d.id}">
+          <div class="dress-emoji">${d.emoji}</div>
+          <div class="dress-name">${d.name}</div>
+          <div class="dress-price">${d.unlock && !canUnlock ? '🔒 成就解锁' : (owned ? '✅ 已拥有' : `🪙 ${d.price}`)}</div>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.dress-item').forEach(el => {
+      el.addEventListener('click', () => this.buyOrEquip(el.dataset.id));
+    });
+
+    Utils.showModal('dress-modal');
+  },
+
+  checkUnlock(key) {
+    if (key === 'sport30') {
+      const physicalTasks = Game.data.history.filter(h => {
+        const dayTasks = Game.data.tasks;
+        return false;
+      });
+      return Game.data.maxStreak >= 7;
+    }
+    if (key === 'study30') return Game.data.activeDays >= 14;
+    return false;
+  },
+
+  buyOrEquip(dressId) {
+    const item = DRESS_ITEMS.find(d => d.id === dressId);
+    if (!item) return;
+    const pet = Game.data.pet;
+
+    if (pet.ownedDress[dressId]) {
+      this.equipDress(item);
+      return;
+    }
+
+    if (item.unlock && !this.checkUnlock(item.unlock)) {
+      Utils.toast('🔒 该装扮需要完成特定成就才能解锁');
+      return;
+    }
+
+    if (Game.data.gold < item.price) {
+      Utils.toast('🪙 金币不足');
+      return;
+    }
+
+    Game.data.gold -= item.price;
+    pet.ownedDress[dressId] = true;
+    this.equipDress(item);
+    Utils.toast(`🎉 购买并装备 ${item.name}！`);
+    App.renderHeader();
+    saveData(Game.data);
+    this.openDress();
+  },
+
+  equipDress(item) {
+    Game.data.pet.equipped[item.slot] = item.emoji;
+    this.renderAccessories();
+    saveData(Game.data);
+  }
+};
+
+document.getElementById('btn-pet').addEventListener('click', () => Pet.interact('pet'));
+document.getElementById('btn-feed').addEventListener('click', () => Pet.interact('feed'));
+document.getElementById('btn-dress').addEventListener('click', () => Pet.openDress());
+
+</script>
+  <script>
+const Review = {
+  generate(hist) {
+    if (!hist) return;
+    const data = Game.data;
+    const tasks = data.tasks;
+    const doneTasks = tasks.filter(t => hist.doneList ? hist.doneList.includes(t.id) : t.done);
+    const undoneTasks = tasks.filter(t => hist.undoneList ? hist.undoneList.includes(t.id) : !t.done && t.enabled);
+
+    const dimScores = {};
+    for (const k in data.dimensions) dimScores[k] = data.dimensions[k];
+    const weakest = Object.entries(dimScores).sort((a,b) => a[1]-b[1])[0];
+    const strongest = Object.entries(dimScores).sort((a,b) => b[1]-a[1])[0];
+
+    let report = {
+      date: hist.date,
+      summary: '',
+      doneList: doneTasks.map(t => t.name),
+      undoneList: undoneTasks.map(t => t.name),
+      weakDim: weakest ? weakest[0] : null,
+      petMessage: ''
+    };
+
+    if (hist.rate >= 1) {
+      report.summary = `🎉 完美通关！今日完成全部 ${hist.done} 个任务，战力全开！`;
+    } else if (hist.rate >= 0.6) {
+      report.summary = `👍 表现不错，完成了 ${hist.done}/${hist.total} 个任务，继续保持！`;
+    } else if (hist.rate >= 0.3) {
+      report.summary = `⚠️ 今日完成率 ${Math.round(hist.rate*100)}%，还有提升空间，明天加油！`;
+    } else {
+      report.summary = `💤 今日完成率较低，是不是太累了？适当休息，明天重新出发！`;
+    }
+
+    const pet = data.pet;
+    const msgs = Pet.generateDailyLines(hist.rate, weakest ? weakest[0] : null);
+    report.petMessage = Utils.rand(msgs);
+
+    data.lastReview = report;
+    saveData(data);
+  },
+
+  render() {
+    const data = Game.data;
+    const container = document.getElementById('review-card');
+
+    if (!data.lastReview) {
+      container.innerHTML = '<div class="review-empty">暂无复盘数据，快去完成今日任务吧！</div>';
+    } else {
+      const r = data.lastReview;
+      container.innerHTML = `
+        <div class="review-section"><h4>📋 今日概况</h4><p>${r.summary}</p></div>
+        <div class="review-section"><h4>✅ 已完成</h4>${r.doneList.length ? '<ul>' + r.doneList.map(x => `<li>${x}</li>`).join('') + '</ul>' : '<p>无</p>'}</div>
+        <div class="review-section"><h4>❌ 未完成</h4>${r.undoneList.length ? '<ul>' + r.undoneList.map(x => `<li>${x}</li>`).join('') + '</ul>' : '<p>无</p>'}</div>
+        <div class="review-section"><h4>🐾 宠物寄语</h4><p>${r.petMessage}</p></div>
+      `;
+    }
+
+    this.renderChart();
+    this.renderHistory();
+    this.renderWeekly();
+  },
+
+  renderWeekly() {
+    const container = document.getElementById('weekly-list');
+    const reports = Game.data.weeklyReports || [];
+    if (!reports.length) {
+      container.innerHTML = '<div class="review-empty">暂无周报，坚持打卡即可生成周报 📅</div>';
+      return;
+    }
+    container.innerHTML = reports.slice().reverse().map(r => `
+      <div class="weekly-item">
+        <div class="weekly-header">📅 第 ${r.weekStart} ~ ${r.weekEnd.slice(5)} 周</div>
+        <div class="weekly-body">
+          <div>本周击杀总数：${r.totalDone} 个任务</div>
+          <div>最佳表现日：${r.bestDay}</div>
+          <div>薄弱类别：${r.weakestCat}</div>
+        </div>
+        <div class="weekly-encourage">💬 ${r.encouragement}</div>
+      </div>
+    `).join('');
+  },
+
+  renderChart() {
+    const canvas = document.getElementById('growth-chart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth || 340;
+    const h = canvas.clientHeight || 180;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const history = Game.data.history.slice(-14);
+    if (history.length < 2) {
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('数据不足，坚持打卡即可看到成长曲线 📈', w/2, h/2);
+      return;
+    }
+
+    const leftPad = 40;
+    const rightPad = 16;
+    const topPad = 16;
+    const bottomPad = 24;
+    const chartW = w - leftPad - rightPad;
+    const chartH = h - topPad - bottomPad;
+
+    const maxExp = Math.max(...history.map(hh => hh.exp), 1);
+    const minExp = Math.min(...history.map(hh => hh.exp));
+    const rawRange = maxExp - minExp;
+    const range = rawRange || 1;
+    const stepX = chartW / (history.length - 1);
+
+    const getY = exp => {
+      if (rawRange === 0) return topPad + chartH / 2;
+      return topPad + (1 - (exp - minExp) / range) * chartH;
+    };
+
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
+    const gridSteps = rawRange === 0 ? 1 : 4;
+    for (let i = 0; i <= gridSteps; i++) {
+      const yy = topPad + chartH * (i / gridSteps);
+      ctx.beginPath();
+      ctx.moveTo(leftPad, yy);
+      ctx.lineTo(w - rightPad, yy);
+      ctx.stroke();
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '9px sans-serif';
+      ctx.textAlign = 'right';
+      const labelVal = rawRange === 0 ? minExp : Math.round(minExp + rawRange * (1 - i / gridSteps));
+      ctx.fillText(String(labelVal), leftPad - 6, yy + 3);
+    }
+
+    ctx.strokeStyle = '#2ecc71';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    history.forEach((hh, i) => {
+      const x = leftPad + i * stepX;
+      const yy = getY(hh.exp);
+      if (i === 0) ctx.moveTo(x, yy);
+      else ctx.lineTo(x, yy);
+    });
+    ctx.stroke();
+
+    ctx.fillStyle = '#2ecc71';
+    history.forEach((hh, i) => {
+      const x = leftPad + i * stepX;
+      const yy = getY(hh.exp);
+      ctx.beginPath();
+      ctx.arc(x, yy, 3, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'center';
+    history.forEach((hh, i) => {
+      if (i % 3 === 0 || i === history.length - 1) {
+        const x = leftPad + i * stepX;
+        ctx.fillText(hh.date.slice(5), x, h - 6);
+      }
+    });
+  },
+
+  renderHistory() {
+    const list = document.getElementById('history-list');
+    const history = [...Game.data.history].reverse().slice(0, 14);
+    if (!history.length) {
+      list.innerHTML = '<div style="text-align:center;color:var(--text-light);padding:16px;">暂无历史记录</div>';
+      return;
+    }
+    list.innerHTML = history.map(h => `
+      <div class="history-item">
+        <div class="history-date">${h.date}</div>
+        <div class="history-detail">完成 ${h.done}/${h.total} 任务 · 经验 ${h.exp} · 战力 ${h.power}</div>
+      </div>
+    `).join('');
+  }
+};
+
+</script>
+  <script>
+const CozeChat = {
+  messages: [],
+  isLoading: false,
+  currentAudio: null,
+  typingTimer: null,
+
+  COZE_API_URL: 'https://api.coze.cn/v1/workflow/run',
+  WORKFLOW_ID: '7641905946189807652',
+  TOKEN: 'pat_E1oKYYaD4eQeSDWbvNxRMTyuyaGwyCdHRycTyAliWiHjlWETWyUwFmrJqz42mwWn',
+
+  getRwwc() {
+    const enabled = Game.data.tasks.filter(t => t.enabled);
+    const total = enabled.length;
+    const done = enabled.filter(t => t.done).length;
+    const doneNames = enabled.filter(t => t.done).map(t => t.name).join('、') || '无';
+    const undoneNames = enabled.filter(t => !t.done).map(t => t.name).join('、') || '无';
+    return `今日任务完成情况：${done}/${total}。已完成：${doneNames}；未完成：${undoneNames}`;
+  },
+
+  getCwname() {
+    return Game.data.pet?.name || '小白';
+  },
+
+  async send(input) {
+    if (this.isLoading) return;
+    if (!input.trim()) { Utils.toast('请输入内容'); return; }
+
+    this.stopAudio();
+    this.messages.push({ role: 'user', content: input.trim() });
+    this.renderMessages();
+    this.isLoading = true;
+    this.updateSendButton();
+
+    try {
+      const res = await fetch(this.COZE_API_URL, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${this.TOKEN}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          workflow_id: this.WORKFLOW_ID,
+          parameters: {
+            input: '【回复请控制在100字以内，简洁概括，不要展开长篇。】\n' + input.trim(),
+            rwwc: this.getRwwc(),
+            cwname: this.getCwname()
+          }
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error(`请求失败：${res.status}`);
+      }
+
+      const json = await res.json();
+      if (json.code !== 0) {
+        throw new Error(json.msg || 'Coze 返回错误');
+      }
+
+      let bigmx = '';
+      let output = '';
+
+      let data = json.data;
+      console.log('Coze 原始 data 类型:', typeof data);
+      console.log('Coze 原始 data:', data);
+
+      if (typeof data === 'string') {
+        try {
+          data = JSON.parse(data);
+          console.log('Coze data JSON.parse 后:', data);
+        } catch (e) {
+          bigmx = data;
+        }
+      }
+
+      if (typeof data === 'object' && data !== null) {
+        const textKeys = ['bigmx', 'bigMx', 'Bigmx', 'text', 'content', 'message', 'reply', 'result', 'response', 'answer', 'data'];
+        const audioKeys = ['output', 'audio_url', 'voice_url', 'audio', 'voice', 'url'];
+
+        for (const k of textKeys) {
+          if (data[k] && typeof data[k] === 'string') {
+            bigmx = data[k];
+            break;
+          }
+        }
+
+        for (const k of audioKeys) {
+          if (data[k] && typeof data[k] === 'string' && data[k].startsWith('http')) {
+            output = data[k];
+            break;
+          }
+        }
+      }
+
+      console.log('解析结果 -> bigmx:', bigmx, 'output:', output);
+      bigmx = bigmx || '动物伙伴没有说话...';
+
+      this.messages.push({ role: 'bot', content: '' });
+      this.isLoading = false;
+      this.updateSendButton();
+      this.renderMessages();
+      this.typewriterEffect(bigmx);
+
+      if (output && typeof output === 'string' && output.startsWith('http')) {
+        this.playAudio(output);
+      }
+
+    } catch (err) {
+      console.error('Coze API 错误:', err);
+      this.messages.push({ role: 'bot', content: `⚠️ 连接失败：${err.message}` });
+      this.isLoading = false;
+      this.updateSendButton();
+      this.renderMessages();
+    }
+  },
+
+  typewriterEffect(text) {
+    if (this.typingTimer) {
+      clearInterval(this.typingTimer);
+      this.typingTimer = null;
+    }
+
+    const lastMsg = this.messages[this.messages.length - 1];
+    if (!lastMsg || lastMsg.role !== 'bot') return;
+
+    let i = 0;
+    this.typingTimer = setInterval(() => {
+      if (i < text.length) {
+        lastMsg.content = text.substring(0, i + 1);
+        i++;
+        // 只更新最后一条消息的文本DOM，避免整屏重绘闪烁
+        const container = document.getElementById('chat-messages');
+        if (container) {
+          const botMsgs = container.querySelectorAll('.chat-msg.bot');
+          const lastBot = botMsgs[botMsgs.length - 1];
+          if (lastBot) {
+            const span = lastBot.querySelector('.msg-text');
+            if (span) span.textContent = lastMsg.content;
+          }
+          container.scrollTop = container.scrollHeight;
+        }
+      } else {
+        clearInterval(this.typingTimer);
+        this.typingTimer = null;
+        this.renderMessages(); // 完成后重新渲染一次，移除光标
+      }
+    }, 38);
+  },
+
+  playAudio(url) {
+    if (this.currentAudio) {
+      this.currentAudio.pause();
+      this.currentAudio = null;
+    }
+
+    const audio = new Audio(url);
+    this.currentAudio = audio;
+
+    audio.play().catch(err => {
+      console.error('语音播放失败:', err);
+    });
+  },
+
+  stopAudio() {
+    if (this.currentAudio) {
+      this.currentAudio.pause();
+      this.currentAudio = null;
+    }
+    if (this.typingTimer) {
+      clearInterval(this.typingTimer);
+      this.typingTimer = null;
+    }
+  },
+
+  render() {
+    this.stopAudio();
+    this.renderMessages();
+    const input = document.getElementById('chat-input');
+    if (input) input.value = '';
+    this.updateSendButton();
+  },
+
+  renderMessages() {
+    const container = document.getElementById('chat-messages');
+    if (!container) return;
+    if (this.messages.length === 0) {
+      container.innerHTML = `<div class="chat-empty">🐾 和你的动物伙伴 ${this.getCwname()} 打个招呼吧！<br>它会根据你今天的任务完成情况和你聊天哦～</div>`;
+      return;
+    }
+    container.innerHTML = this.messages.map((m, idx) => {
+      if (m.role === 'user') {
+        return `<div class="chat-msg user">${this.escapeHtml(m.content)}</div>`;
+      }
+      const isLast = idx === this.messages.length - 1;
+      const cursor = (this.typingTimer && isLast) ? '<span class="typing-cursor" style="display:inline-block;width:2px;height:1em;background:var(--primary);vertical-align:text-bottom;margin-left:2px;animation:blink 1s infinite;">&#8203;</span>' : '';
+      return `<div class="chat-msg bot"><div class="msg-sender">🐾 ${this.getCwname()}</div><span class="msg-text">${this.escapeHtml(m.content)}</span>${cursor}</div>`;
+    }).join('');
+    if (this.isLoading) {
+      container.innerHTML += `<div class="chat-msg loading">🐾 ${this.getCwname()} 正在思考中...</div>`;
+    }
+    container.scrollTop = container.scrollHeight;
+  },
+
+  updateSendButton() {
+    const btn = document.getElementById('chat-send');
+    if (btn) {
+      btn.textContent = this.isLoading ? '发送中...' : '发送';
+      btn.disabled = this.isLoading;
+    }
+  },
+
+  escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  },
+
+  init() {
+    const sendBtn = document.getElementById('chat-send');
+    const input = document.getElementById('chat-input');
+    if (sendBtn) {
+      sendBtn.addEventListener('click', () => {
+        const val = input.value.trim();
+        if (input) input.value = '';
+        this.send(val);
+      });
+    }
+    if (input) {
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          const val = input.value.trim();
+          if (input) input.value = '';
+          this.send(val);
+        }
+      });
+    }
+  }
+};
+
+</script>
+  <script>
+const Achievement = {
+  render() {
+    const streak = Game.data.streak || 0;
+    const buff = getStreakBuff(streak);
+    document.getElementById('streak-count').textContent = streak;
+    document.getElementById('streak-buff').textContent = buff.label;
+
+    const grid = document.getElementById('achievements-grid');
+    grid.innerHTML = ACHIEVEMENTS.map(ach => {
+      const unlocked = !!Game.data.achievements[ach.id];
+      return `
+        <div class="achievement-item ${unlocked ? '' : 'locked'}">
+          <div class="achievement-icon">${ach.icon}</div>
+          <div class="achievement-name">${ach.name}</div>
+          <div class="achievement-desc">${ach.desc}</div>
+        </div>
+      `;
+    }).join('');
+  }
+};
+
+</script>
+  <script>
+const Router = {
+  currentPage: 'home',
+
+  init() {
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => this.goto(btn.dataset.page));
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => Tasks.switchTab(btn.dataset.tab));
+    });
+  },
+
+  goto(page) {
+    if (page === this.currentPage) return;
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+    this.currentPage = page;
+    window.scrollTo(0, 0);
+
+    if (page === 'home') App.renderHome();
+    if (page === 'tasks') Tasks.render();
+    if (page === 'review') Review.render();
+    if (page === 'achievements') Achievement.render();
+    if (page === 'pet') { Pet.render(); CozeChat.render(); }
+    if (page === 'profile') Profile.render();
+  }
+};
+
+</script>
+  <script>
+const App = {
+  data: null,
+
+  init() {
+    if (!sessionStorage.getItem('sim_loaded')) {
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.setItem('sim_loaded', '1');
+    }
+    this.data = loadData();
+    Game.init(this.data);
+    Router.init();
+    this.renderHeader();
+    this.renderHome();
+
+    this.bindProfile();
+    this.bindConfirm();
+    this.bindShield();
+    CozeChat.init();
+
+    window.addEventListener('beforeunload', () => {
+      Game.saveDayHistory();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        const today = Utils.today();
+        if (Game.data && Game.data.lastCheckDate !== today) {
+          Game.dailyCheck();
+          App.renderHeader();
+          Tasks.render();
+          Pet.render();
+        }
+      }
+    });
+  },
+
+  renderHeader() {
+    const d = this.data;
+    const info = getLevelInfo(d.exp);
+    d.level = info.level;
+    d.title = info.title;
+
+    document.getElementById('hero-name').textContent = d.nickname;
+    document.getElementById('hero-title').textContent = d.title;
+    document.getElementById('hero-level').textContent = 'Lv.' + d.level;
+    document.getElementById('stat-power').textContent = d.power;
+    document.getElementById('stat-exp').textContent = d.exp;
+    document.getElementById('stat-gold').textContent = d.gold;
+
+    const pct = info.next === Infinity ? 100 : Math.min(100, (d.exp / info.next) * 100);
+    document.getElementById('exp-fill').style.width = pct + '%';
+    document.getElementById('exp-text').textContent = info.next === Infinity
+      ? `${d.exp} / ∞`
+      : `${d.exp} / ${info.next}`;
+  },
+
+  renderHome() {
+    Tasks.renderHome();
+    Tasks.updateSummary();
+    Pet.render();
+    this.renderShield();
+  },
+
+  bindProfile() {
+    document.getElementById('btn-save-profile').addEventListener('click', () => {
+      const nick = document.getElementById('input-nickname').value.trim();
+      const petName = document.getElementById('input-petname').value.trim();
+      const petType = document.getElementById('select-pet-type').value;
+
+      if (nick) this.data.nickname = nick;
+      if (petName) this.data.pet.name = petName;
+      this.data.pet.type = petType;
+
+      saveData(this.data);
+      this.renderHeader();
+      Pet.render();
+      Utils.toast('💾 设置已保存');
+    });
+
+    document.getElementById('btn-add-task').addEventListener('click', () => {
+      const name = document.getElementById('new-task-name').value.trim();
+      const dim = document.getElementById('new-task-dim').value;
+      const category = document.getElementById('new-task-category').value;
+      if (!name) { Utils.toast('请输入任务名称'); return; }
+
+      const customs = this.data.tasks.filter(t => !t.builtIn);
+      if (customs.length >= (this.data.customTaskSlots || 0)) {
+        Utils.toast(`📝 自定义任务槽位已满（${this.data.customTaskSlots || 0}个），无法添加更多任务`);
+        return;
+      }
+
+      const id = 'c' + Date.now();
+      const icons = { study: '📝', life: '🌿', health: '💪' };
+      this.data.tasks.push({
+        id, name, icon: icons[category] || '✨', category, dim,
+        done: false, builtIn: false, enabled: true
+      });
+      saveData(this.data);
+      document.getElementById('new-task-name').value = '';
+      this.renderCustomTasks();
+      Utils.toast('✅ 自定义任务已添加');
+    });
+
+    document.getElementById('btn-reset-tasks').addEventListener('click', () => {
+      document.getElementById('confirm-text').textContent = '确定要重置任务列表吗？将删除所有自定义任务并恢复内置任务，其他数据不受影响。';
+      this.confirmAction = () => {
+        const today = Utils.today();
+        this.data.tasks = Utils.clone(DEFAULT_TASKS);
+        this.data.history = this.data.history.filter(h => h.date !== today);
+        if (this.data.lastReview && this.data.lastReview.date === today) {
+          this.data.lastReview = null;
+        }
+        saveData(this.data);
+        this.renderCustomTasks();
+        Tasks.render();
+        Tasks.updateSummary();
+        Review.render();
+        Utils.toast('📋 任务列表已重置');
+      };
+      Utils.showModal('confirm-modal');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      document.getElementById('confirm-text').textContent = '确定要重置所有数据吗？此操作不可恢复！';
+      this.confirmAction = () => {
+        this.data = resetData();
+        Game.data = this.data;
+        Utils.toast('🗑️ 数据已重置，页面即将刷新...');
+        setTimeout(() => location.reload(), 400);
+      };
+      Utils.showModal('confirm-modal');
+    });
+  },
+
+  bindConfirm() {
+    document.getElementById('btn-cancel').addEventListener('click', () => {
+      Utils.hideModal('confirm-modal');
+      this.confirmAction = null;
+    });
+    document.getElementById('btn-confirm').addEventListener('click', () => {
+      Utils.hideModal('confirm-modal');
+      if (this.confirmAction) this.confirmAction();
+      this.confirmAction = null;
+    });
+  },
+
+  renderCustomTasks() {
+    const container = document.getElementById('custom-tasks');
+    const allTasks = this.data.tasks;
+    if (!allTasks.length) {
+      container.innerHTML = '<div style="text-align:center;color:var(--text-light);padding:12px;font-size:13px;">暂无任务</div>';
+      return;
+    }
+    container.innerHTML = allTasks.map(t => `
+      <div class="custom-task-item">
+        <span class="custom-task-name">${t.icon} ${t.name}${t.builtIn ? '<span style="font-size:10px;color:var(--text-light);margin-left:4px;">(内置)</span>' : ''}</span>
+        <span class="custom-task-tag dim-${t.dim}">${DIMENSION_LABELS[t.dim]}</span>
+        <button class="btn-toggle ${t.enabled ? '' : 'off'}" data-id="${t.id}">${t.enabled ? '停用' : '启用'}</button>
+        ${t.builtIn ? '' : `<button class="btn-delete" data-id="${t.id}">删除</button>`}
+      </div>
+    `).join('');
+
+    container.querySelectorAll('.btn-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const task = this.data.tasks.find(t => t.id === btn.dataset.id);
+        if (task) { task.enabled = !task.enabled; saveData(this.data); this.renderCustomTasks(); Tasks.updateSummary(); }
+      });
+    });
+    container.querySelectorAll('.btn-delete').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.data.tasks = this.data.tasks.filter(t => t.id !== btn.dataset.id);
+        saveData(this.data);
+        this.renderCustomTasks();
+      });
+    });
+  },
+
+  renderShield() {
+    const count = getShieldCount(this.data);
+    document.getElementById('shield-count').textContent = count;
+    const price = getTodayShieldPrice(this.data);
+    const btn = document.getElementById('btn-shield-buy');
+    if (price === null) {
+      btn.textContent = '已购';
+      btn.disabled = true;
+    } else {
+      btn.textContent = `购买（${price}金币）`;
+      btn.disabled = false;
+    }
+  },
+
+  renderWeekly() {
+    const container = document.getElementById('weekly-list');
+    const reports = this.data.weeklyReports || [];
+    if (!reports.length) {
+      container.innerHTML = '<div class="review-empty">暂无周报，坚持打卡即可生成周报 📅</div>';
+      return;
+    }
+    container.innerHTML = reports.slice().reverse().map(r => `
+      <div class="weekly-item">
+        <div class="weekly-header">📅 第 ${r.weekStart} ~ ${r.weekEnd.slice(5)} 周</div>
+        <div class="weekly-body">
+          <div>本周击杀总数：${r.totalDone} 个任务</div>
+          <div>最佳表现日：${r.bestDay}</div>
+          <div>薄弱类别：${r.weakestCat}</div>
+        </div>
+        <div class="weekly-encourage">💬 ${r.encouragement}</div>
+      </div>
+    `).join('');
+  },
+
+  renderInventory() {
+    const container = document.getElementById('inventory-grid');
+    const inv = this.data.inventory || [];
+    if (!inv.length) {
+      container.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-light);padding:12px;font-size:13px;">背包空空如也</div>';
+      return;
+    }
+    const active = this.data.shieldActive;
+    container.innerHTML = inv.filter(i => i.count > 0).map(i => `
+      <div class="inv-item">
+        <div class="inv-icon">${i.id === 'shield_card' ? '🛡️' : i.id === 'exp_double' ? '⚡' : '✨'}</div>
+        <div class="inv-name">${i.name}</div>
+        <div class="inv-count">×${i.count}${i.id === 'shield_card' && active ? '（已激活）' : ''}</div>
+        ${i.id === 'shield_card' ? `<button class="btn-toggle" data-inv="shield_card" style="margin-top:6px;">${active ? '已激活' : '使用'}</button>` : ''}
+      </div>
+    `).join('');
+
+    container.querySelectorAll('[data-inv="shield_card"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (Game.useShield()) this.renderInventory();
+      });
+    });
+  },
+
+  renderResign() {
+    const container = document.getElementById('resign-card');
+    const { canResign, yesterday, yesterdayHist } = getResignStatus(this.data);
+    if (!canResign || !yesterdayHist || !yesterdayHist.undoneList || !yesterdayHist.undoneList.length) {
+      container.innerHTML = '<div class="review-empty">今天没有可补签的任务</div>';
+      return;
+    }
+    const undoneTasks = yesterdayHist.undoneList.map(id => this.data.tasks.find(t => t.id === id)).filter(Boolean);
+    if (!undoneTasks.length) {
+      container.innerHTML = '<div class="review-empty">今天没有可补签的任务</div>';
+      return;
+    }
+    container.innerHTML = `
+      <div class="resign-title">昨天（${yesterday}）未完成的任务</div>
+      ${undoneTasks.map(t => `
+        <div class="resign-task">
+          <span class="resign-task-name">${t.icon} ${t.name}</span>
+          <button class="btn-resign" data-id="${t.id}">补签（100金币）</button>
+        </div>
+      `).join('')}
+    `;
+    container.querySelectorAll('.btn-resign').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (Game.resignTask(btn.dataset.id)) {
+          this.renderResign();
+          this.renderInventory();
+        }
+      });
+    });
+  },
+
+  bindShield() {
+    document.getElementById('btn-shield-buy').addEventListener('click', () => {
+      if (Game.buyShield()) this.renderShield();
+    });
+  },
+
+};
+
+const Profile = {
+  render() {
+    const d = Game.data;
+    document.getElementById('input-nickname').value = d.nickname || '';
+    document.getElementById('input-petname').value = d.pet?.name || '';
+    document.getElementById('select-pet-type').value = d.pet?.type || 'dog';
+    App.renderCustomTasks();
+    App.renderInventory();
+    App.renderResign();
+  }
+};
+
+App.init();
+
+</script>
+</body>
+</html>
